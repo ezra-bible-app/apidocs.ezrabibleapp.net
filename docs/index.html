@@ -137,8 +137,6 @@
 <li>On Cordova the backend is contained in the nodejs process (via <a href="https://code.janeasystems.com/nodejs-mobile">nodejs-mobile</a>), while the frontend is simply the Android Webview.</li>
 </ul>
 <p>Communication between the processes happens via IPC. The code that encapsulates this communication can be found in <code>app/backend/ipc</code> and <code>app/frontend/ipc</code>.</p>
-<p>Shared cloud-sync settings use provider-neutral names. The default configuration retains corresponding legacy Dropbox-named keys so older app versions can still read and update them. On startup, legacy values (including deletions after the initial migration) take precedence; writes and deletes in the current version update both names. This compatibility does not synchronize simultaneous use by different app versions.</p>
-<p>For the integration steps and contracts for a new cloud-sync provider, see <a href="CLOUD_SYNC_PROVIDERS.md">Adding a cloud-sync provider</a>.</p>
 <h3>Controllers</h3>
 <p>Controllers are classes that manage one or several (graphical) components and usually also interact with the Ezra Bible App backend (which gives access to the database, settings, etc.), e.g. the <code>TagsController</code> and <code>NotesController</code>.</p>
 <p>The most notable Controller is the <code>AppController</code>, which is responsible for initializing all other controllers and components.</p>
@@ -151,6 +149,9 @@ This <a href="https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern">P
 <p>Sequelize (an object-oriented wrapper) is used to manage the interface to the (SQLite) database. Each database table is represented by one model. Besides the standard Sequelize API that is attached to every model, you find various custom querying functions in the models.</p>
 <h3>node-sword-interface</h3>
 <p>To access SWORD modules, Ezra Bible App uses the <a href="https://github.com/ezra-bible-app/node-sword-interface">node-sword-interface</a> library. This library is implemented in C++ and offers a simple, flat, facade style interface that wraps calls to the SWORD library.</p>
+<h3>Cloud sync design</h3>
+<p>Shared cloud-sync settings use provider-neutral names. The default configuration retains corresponding legacy Dropbox-named keys so older app versions can still read and update them. On startup, legacy values (including deletions after the initial migration) take precedence; writes and deletes in the current version update both names. This compatibility does not synchronize simultaneous use by different app versions.</p>
+<p>For the integration steps and contracts for a new cloud-sync provider, see <a href="CLOUD_SYNC_PROVIDERS.md">Adding a cloud-sync provider</a>.</p>
 <h3>The big picture</h3>
 <div class="mermaid">
 erDiagram

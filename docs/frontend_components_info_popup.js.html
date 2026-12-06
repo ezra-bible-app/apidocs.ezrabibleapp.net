@@ -1,0 +1,479 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ezra Bible App Design Docs frontend/components/info_popup.js</title>
+
+  <script src="https://cdn.jsdelivr.net/gh/google/code-prettify@master/loader/run_prettify.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="./build/entry.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <!--[if lt IE 9]>
+    <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+  <![endif]-->
+  <link href="https://fonts.googleapis.com/css?family=Roboto:100,400,700|Inconsolata,700" rel="stylesheet">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css" integrity="sha384-UHRtZLI+pbxtHCWp1t77Bi1L4ZtiqrqD80Kn4Z8NTSRyMA2Fd33n5dQ8lWUE00s/" crossorigin="anonymous">
+  <link type="text/css" rel="stylesheet" href="https://jmblog.github.io/color-themes-for-google-code-prettify/themes/tomorrow-night.min.css">
+  <link type="text/css" rel="stylesheet" href="styles/app.min.css">
+  <link type="text/css" rel="stylesheet" href="styles/iframe.css">
+  <link type="text/css" rel="stylesheet" href="style.css">
+  <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+  
+</head>
+
+
+
+<body class="layout small-header">
+    <div id="stickyNavbarOverlay"></div>
+    
+
+<div class="top-nav">
+    <div class="inner">
+        <a id="hamburger" role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </a>
+        <div class="logo">
+            
+             
+                <a href="index.html">
+                    <h1 class="navbar-item">Ezra Bible App Design Documentation</h1>
+                </a>
+            
+        </div>
+        <div class="menu">
+            
+            <div class="navigation">
+                <a
+                    href="index.html"
+                    class="link"
+                >
+                    Documentation
+                </a>
+                
+                 
+                    
+                        <a
+                            class="link user-link "
+                            href="https://github.com/ezra-bible-app/ezra-bible-app"
+                        >
+                            GitHub repo
+                        </a>
+                    
+                        <a
+                            class="link user-link "
+                            href="https://ezrabibleapp.net"
+                        >
+                            Project website
+                        </a>
+                    
+                
+                
+            </div>
+        </div>
+    </div>
+</div>
+    <div id="main">
+        <div
+            class="sidebar "
+            id="sidebarNav"
+        >
+            
+            <nav>
+                
+                    <h2><a href="index.html">Documentation</a></h2><div class="category"><h3>Classes</h3><ul><li><a href="AssistantCheckbox.html">AssistantCheckbox</a></li><li><a href="AssistantStepsAddModules.html">AssistantStepsAddModules</a></li><li><a href="AssistantStepsRemoveModules.html">AssistantStepsRemoveModules</a></li><li><a href="CloudModuleHelper.html">CloudModuleHelper</a></li><li><a href="CloudSyncDropboxAdapter.html">CloudSyncDropboxAdapter</a></li><li><a href="CloudSyncNextcloudAdapter.html">CloudSyncNextcloudAdapter</a></li><li><a href="CloudSyncProviderRegistry.html">CloudSyncProviderRegistry</a></li><li><a href="CloudSyncSettingsService.html">CloudSyncSettingsService</a></li><li><a href="CloudSyncStatusService.html">CloudSyncStatusService</a></li><li><a href="ConfigOption.html">ConfigOption</a></li><li><a href="CordovaPlatform.html">CordovaPlatform</a></li><li><a href="CustomModuleRepoController.html">CustomModuleRepoController</a></li><li><a href="CustomRepositoryHelper.html">CustomRepositoryHelper</a></li><li><a href="DbHelper.html">DbHelper</a></li><li><a href="DropboxSync.html">DropboxSync</a></li><li><a href="ElectronPlatform.html">ElectronPlatform</a></li><li><a href="HierarchicalObjectCache.html">HierarchicalObjectCache</a></li><li><a href="I18nIpcBackend.html">I18nIpcBackend</a></li><li><a href="IPC.html">IPC</a></li><li><a href="InfoPopup.html">InfoPopup</a></li><li><a href="IpcDb.html">IpcDb</a></li><li><a href="IpcDbHandler.html">IpcDbHandler</a></li><li><a href="IpcGeneral.html">IpcGeneral</a></li><li><a href="IpcGeneralHandler.html">IpcGeneralHandler</a></li><li><a href="IpcI18n.html">IpcI18n</a></li><li><a href="IpcI18nHandler.html">IpcI18nHandler</a></li><li><a href="IpcMain.html">IpcMain</a></li><li><a href="IpcNsi.html">IpcNsi</a></li><li><a href="IpcNsiHandler.html">IpcNsiHandler</a></li><li><a href="IpcRenderer.html">IpcRenderer</a></li><li><a href="IpcSettings.html">IpcSettings</a></li><li><a href="IpcSettingsHandler.html">IpcSettingsHandler</a></li><li><a href="ItemListManager.html">ItemListManager</a></li><li><a href="LoadingIndicator.html">LoadingIndicator</a></li><li><a href="LocaleSwitch.html">LocaleSwitch</a></li><li><a href="NewReleaseChecker.html">NewReleaseChecker</a></li><li><a href="NextcloudSync.html">NextcloudSync</a></li><li><a href="OpenScripturesHebrewMorphologyParser.html">OpenScripturesHebrewMorphologyParser</a></li><li><a href="PackardGreekMorphologyParser.html">PackardGreekMorphologyParser</a></li><li><a href="PanelButtons.html">PanelButtons</a></li><li><a href="ReferenceBoxHelper.html">ReferenceBoxHelper</a></li><li><a href="RemoteFileSync.html">RemoteFileSync</a></li><li><a href="RobinsonGreekMorphologyParser.html">RobinsonGreekMorphologyParser</a></li><li><a href="SelectOption.html">SelectOption</a></li><li><a href="SingleWordHighlighter.html">SingleWordHighlighter</a></li><li><a href="StartupProfiling.html">StartupProfiling</a></li><li><a href="StepInstall.html">StepInstall</a></li><li><a href="StepRemove.html">StepRemove</a></li><li><a href="StrongsIndexHelper.html">StrongsIndexHelper</a></li><li><a href="Tab.html">Tab</a></li><li><a href="TagDistributionMatrix.html">TagDistributionMatrix</a></li><li><a href="TagGroupAssignmentList.html">TagGroupAssignmentList</a></li><li><a href="TagGroupList.html">TagGroupList</a></li><li><a href="TagGroupManager.html">TagGroupManager</a></li><li><a href="TagList.html">TagList</a></li><li><a href="TagListMenu.html">TagListMenu</a></li><li><a href="TagManager.html">TagManager</a></li><li><a href="TagStatistics.html">TagStatistics</a></li><li><a href="TagStore.html">TagStore</a></li><li><a href="TextField.html">TextField</a></li><li><a href="UiHelper.html">UiHelper</a></li><li><a href="UnlockDialog.html">UnlockDialog</a></li><li><a href="UpdateRepositories.html">UpdateRepositories</a></li><li><a href="VerseBox.html">VerseBox</a></li><li><a href="VerseBoxHelper.html">VerseBoxHelper</a></li><li><a href="VerseContextController.html">VerseContextController</a></li><li><a href="VerseContextMenu.html">VerseContextMenu</a></li><li><a href="VerseReferenceHelper.html">VerseReferenceHelper</a></li><li><a href="VerseSearch.html">VerseSearch</a></li><li><a href="VinesHelper.html">VinesHelper</a></li><li><a href="module-FuzzySearch-FuzzySearch.html">FuzzySearch</a></li><li><a href="module-ModuleAssistant-ModuleAssistant.html">ModuleAssistant</a></li><li><a href="module-StepLanguages-StepLanguages.html">StepLanguages</a></li><li><a href="module-StepModulesRemove-StepModulesRemove.html">StepModulesRemove</a></li><li><a href="module-StepModules-StepModules.html">StepModules</a></li><li><a href="module-StepRepositories-StepRepositories.html">StepRepositories</a></li></ul><h3>Global</h3><ul><li><a href="global.html#REPOSITORY_NAMES">REPOSITORY_NAMES</a></li><li><a href="global.html#SWORD_MODULE_TYPE">SWORD_MODULE_TYPE</a></li><li><a href="global.html#createCloudStorageProvider">createCloudStorageProvider</a></li><li><a href="global.html#createSyncProvider">createSyncProvider</a></li><li><a href="global.html#crypto">crypto</a></li><li><a href="global.html#getActiveCloudSyncProvider">getActiveCloudSyncProvider</a></li><li><a href="global.html#getCachedItem">getCachedItem</a></li><li><a href="global.html#getLanguageCode">getLanguageCode</a></li><li><a href="global.html#getModuleKey">getModuleKey</a></li><li><a href="global.html#hasCloudStorageCredentials">hasCloudStorageCredentials</a></li><li><a href="global.html#listCheckboxSection">listCheckboxSection</a></li><li><a href="global.html#saveSyncState">saveSyncState</a></li><li><a href="global.html#subscribe">subscribe</a></li></ul></div><div class="category"><h2>Component</h2><h3>Modules</h3><ul><li><a href="module-FuzzySearch.html">FuzzySearch</a></li><li><a href="module-ModuleAssistant.html">ModuleAssistant</a></li><li><a href="module-StepLanguages.html">StepLanguages</a></li><li><a href="module-StepModules.html">StepModules</a></li><li><a href="module-StepModulesRemove.html">StepModulesRemove</a></li><li><a href="module-StepRepositories.html">StepRepositories</a></li></ul><h3>Classes</h3><ul><li><a href="AssignLastTagButton.html">AssignLastTagButton</a></li><li><a href="BookSelectionMenu.html">BookSelectionMenu</a></li><li><a href="CommentaryPanel.html">CommentaryPanel</a></li><li><a href="DictionaryPanel.html">DictionaryPanel</a></li><li><a href="DocxExport.html">DocxExport</a></li><li><a href="EmojiButtonTrigger.html">EmojiButtonTrigger</a></li><li><a href="ExactPhraseHighlighter.html">ExactPhraseHighlighter</a></li><li><a href="NavigationPane.html">NavigationPane</a></li><li><a href="NoteFilesPanel.html">NoteFilesPanel</a></li><li><a href="OptionsMenu.html">OptionsMenu</a></li><li><a href="StrongsOccurrencesHelper.html">StrongsOccurrencesHelper</a></li><li><a href="SwordNotes.html">SwordNotes</a></li><li><a href="TabSearch.html">TabSearch</a></li><li><a href="TagAssignmentPanel.html">TagAssignmentPanel</a></li><li><a href="TagDialogManager.html">TagDialogManager</a></li><li><a href="TagListFilter.html">TagListFilter</a></li><li><a href="TagListRenderer.html">TagListRenderer</a></li><li><a href="TagOperationsManager.html">TagOperationsManager</a></li><li><a href="TagSelectionMenu.html">TagSelectionMenu</a></li><li><a href="TextSizeSettings.html">TextSizeSettings</a></li><li><a href="TranslationComparison.html">TranslationComparison</a></li><li><a href="VerseListPopup.html">VerseListPopup</a></li><li><a href="VerseSelection.html">VerseSelection</a></li><li><a href="VerseStatisticsChart.html">VerseStatisticsChart</a></li><li><a href="VinesHelper.html">VinesHelper</a></li><li><a href="WordStudyPanel.html">WordStudyPanel</a></li></ul></div><div class="category"><h2>Controller</h2><h3>Modules</h3><ul><li><a href="module-clipboardController.html">clipboardController</a></li><li><a href="module-cloudSyncController.html">cloudSyncController</a></li><li><a href="module-cloudZipInstallController.html">cloudZipInstallController</a></li><li><a href="module-customRepoController.html">customRepoController</a></li><li><a href="module-eventController.html">eventController</a></li><li><a href="module-fullscreenController.html">fullscreenController</a></li><li><a href="module-i18nController.html">i18nController</a></li><li><a href="module-moduleUpdateController.html">moduleUpdateController</a></li><li><a href="module-referenceVerseController.html">referenceVerseController</a></li><li><a href="module-verseListController.html">verseListController</a></li></ul><h3>Classes</h3><ul><li><a href="AppController.html">AppController</a></li><li><a href="MobileTabController.html">MobileTabController</a></li><li><a href="ModuleSearchController.html">ModuleSearchController</a></li><li><a href="NotesController.html">NotesController</a></li><li><a href="TabController.html">TabController</a></li><li><a href="TextController.html">TextController</a></li><li><a href="ThemeController.html">ThemeController</a></li><li><a href="TranslationController.html">TranslationController</a></li><li><a href="WordStudyController.html">WordStudyController</a></li></ul><h3>Global</h3><ul><li><a href="global.html#generateDocument">generateDocument</a></li><li><a href="global.html#saveWordDocument">saveWordDocument</a></li></ul></div><div class="category"><h2>Helper</h2><h3>Modules</h3><ul><li><a href="module-cloudSyncConfigHelper.html">cloudSyncConfigHelper</a></li><li><a href="module-rtf_helper.html">rtf_helper</a></li><li><a href="module-sword_module_helper.html">sword_module_helper</a></li><li><a href="module-sword_url_helper.html">sword_url_helper</a></li><li><a href="module-verse_list_title_helper.html">verse_list_title_helper</a></li></ul></div><div class="category"><h2>Model</h2><h3><a href="global.html">Global</a></h3></div><div class="category"><h2>Startup</h2><h3>Modules</h3><ul><li><a href="module-ezra_init.html">ezra_init</a></li><li><a href="module-platform_init.html">platform_init</a></li></ul><h3>Classes</h3><ul><li><a href="Startup.html">Startup</a></li></ul></div><div class="category"><h2>Utility</h2><h3>Modules</h3><ul><li><a href="module-cloudSyncProvider.html">cloudSyncProvider</a></li><li><a href="module-emojiHelper.html">emojiHelper</a></li><li><a href="module-ezraHelper.html">ezraHelper</a></li><li><a href="module-fsHelper.html">fsHelper</a></li><li><a href="module-i18NHelper.html">i18NHelper</a></li><li><a href="module-languageMapper.html">languageMapper</a></li></ul></div>
+                
+            </nav>
+        </div>
+        <div class="core" id="main-content-wrapper">
+            <div class="content">
+                <header class="page-title">
+                    <p>Source</p>
+                    <h1>frontend/components/info_popup.js</h1>
+                </header>
+                
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/* This file is part of Ezra Bible App.
+
+   Copyright (C) 2019 - 2026 Ezra Bible App Development Team &lt;contact@ezrabibleapp.net>
+
+   Ezra Bible App is free software: you can redistribute it and/or modify
+   it under the terms of the GNU General Public License as published by
+   the Free Software Foundation, either version 2 of the License, or
+   (at your option) any later version.
+
+   Ezra Bible App is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+   GNU General Public License for more details.
+
+   You should have received a copy of the GNU General Public License
+   along with Ezra Bible App. See the file LICENSE.
+   If not, see &lt;http://www.gnu.org/licenses/>. */
+
+const Mousetrap = require('mousetrap');
+const PlatformHelper = require('../../lib/platform_helper.js');
+const { html, sleep } = require('../helpers/ezra_helper.js');
+const eventController = require('../controllers/event_controller.js');
+const exportHelper = require('../helpers/export_helper.js');
+const swordModuleHelper = require('../helpers/sword_module_helper.js');
+const moduleSelectHelper = require('../helpers/module_select_helper.js');
+
+class InfoPopup {
+  constructor() {
+    this.platformHelper = new PlatformHelper();
+    this.initAppInfoBoxDone = false;
+    this.initAppInfoButton();
+
+    eventController.subscribe('on-tab-added', (tabIndex) => {
+      this.initAppInfoButton();
+
+      var currentTab = app_controller.tab_controller.getTab(tabIndex);
+      if (currentTab) {
+        const currentBibleTranslationId = currentTab.getBibleTranslationId();
+        if (currentBibleTranslationId != null) {
+          this.enableCurrentAppInfoButton(tabIndex);
+        }
+      }
+    });
+
+    eventController.subscribe('on-all-translations-removed', () => {
+      this.disableCurrentAppInfoButton();
+    });
+
+    eventController.subscribe('on-translation-added', () => {
+      this.enableCurrentAppInfoButton();
+    });
+  }
+
+  initAppInfoButton() {
+    var appInfoButton = $('.app-info-button');
+
+    appInfoButton.unbind('click');
+    appInfoButton.bind('click', async (event) => {
+      event.stopPropagation();
+
+      if (!$(this).hasClass('ui-state-disabled')) {
+        app_controller.hideAllMenus();
+        await this.showAppInfo();
+      }
+    });
+  }
+
+  initAppInfoBox() {
+    if (this.initAppInfoBoxDone) {
+      return;
+    }
+
+    this.initAppInfoBoxDone = true;
+
+    $('#info-popup').dialog({
+      autoOpen: false,
+      dialogClass: 'ezra-dialog app-info-popup'
+    });
+
+    uiHelper.fixDialogCloseIconOnCordova('app-info-popup');
+  }
+
+  getFormattedTimestamp(timestamp) {
+    return timestamp.toLocaleDateString() + ' / ' + timestamp.toLocaleTimeString();
+  }
+
+  async showAppInfo(moduleCode=undefined) {
+    var CommitInfo = null;
+    var gitCommit = "";
+
+    try {
+      CommitInfo = require('../../commit_info.js');
+      gitCommit = CommitInfo.commit.slice(0, 8);
+    } catch (e) {
+      console.log("Did not find commit_info.js!");
+    }
+
+    this.initAppInfoBox();
+
+    let currentModuleId = app_controller.tab_controller.getTab().getBibleTranslationId();
+
+    if (moduleCode != null) {
+      currentModuleId = moduleCode;
+    }
+
+    var version = "";
+    if (this.platformHelper.isElectron()) {
+      version = app.getVersion();
+    } else if (this.platformHelper.isCordova()) {
+      version = await cordova.getAppVersion.getVersionNumber();
+    }
+
+    const swordVersion = await ipcNsi.getSwordVersion();
+    const chromiumVersion = window.getChromiumVersion();
+    const databasePath = await ipcDb.getDatabasePath();
+    const databaseSize = await ipcDb.getDatabaseSize() + ' MB';
+    const configFilePath = await ipcSettings.getConfigFilePath();
+    const swordPath = await ipcNsi.getSwordPath();
+
+    const [rawSyncTime, rawCloudDownloadTime, rawCloudUploadTime] = await Promise.all([
+      ipcSettings.get('lastCloudSyncTime', null),
+      ipcSettings.get('lastCloudDownloadTime', null),
+      ipcSettings.get('lastCloudUploadTime', null)
+    ]);
+
+    let lastCloudSyncTime = '--';
+    if (rawSyncTime !== null &amp;&amp; rawSyncTime !== "") {
+      lastCloudSyncTime = this.getFormattedTimestamp(new Date(rawSyncTime));
+    }
+
+    let lastCloudDownloadTime = '--';
+    if (rawCloudDownloadTime !== null &amp;&amp; rawCloudDownloadTime !== '' &amp;&amp; rawCloudDownloadTime !== '--') {
+      lastCloudDownloadTime = this.getFormattedTimestamp(new Date(rawCloudDownloadTime));
+    }
+
+    let lastCloudUploadTime = '--';
+    if (rawCloudUploadTime !== null &amp;&amp; rawCloudUploadTime !== '' &amp;&amp; rawCloudUploadTime !== '--') {
+      lastCloudUploadTime = this.getFormattedTimestamp(new Date(rawCloudUploadTime));
+    }
+
+    let lastCloudSyncResult = await ipcSettings.get('lastCloudSyncResult', '--');
+    if (lastCloudSyncResult == null) {
+      lastCloudSyncResult = '--'
+    }
+
+    const moduleDescription = await swordModuleHelper.getModuleDescription(currentModuleId);
+    const moduleInfo = await swordModuleHelper.getModuleInfo(currentModuleId, false, false);
+
+    const exportUserDataHint = await i18n.t('general.export-user-data-hint');
+
+    var toggleFullScreenLine = '';
+
+    if (this.platformHelper.isWin() || this.platformHelper.isLinux()) {
+      toggleFullScreenLine = `
+        &lt;tr>&lt;td>${i18n.t("shortcuts.summary.toggle-fullscreen-only-Win-Linux")}&lt;/td>&lt;td>&lt;code>${i18n.t("shortcuts.shortcut.toggle-fullscreen-only-Win-Linux")}&lt;/code>&lt;/td>&lt;/tr>
+      `;
+    }
+
+    var chromiumVersionLine = '';
+
+    if (!this.platformHelper.isIOS()) {
+      chromiumVersionLine = `
+        &lt;tr>&lt;td>${i18n.t("general.chromium-version")}:&lt;/td>&lt;td>${chromiumVersion}&lt;/td>&lt;/tr>
+      `;
+    }
+
+    const appInfo = html`
+    &lt;div id='app-info-tabs'>
+      &lt;ul>
+        &lt;li>&lt;a href='#app-info-tabs-1'>${i18n.t('general.sword-module-description')}&lt;/a>&lt;/li>
+        &lt;li>&lt;a href='#app-info-tabs-2'>${i18n.t('general.application-info')}&lt;/a>&lt;/li>
+        &lt;li id='app-info-tabs-3-nav'>&lt;a href='#app-info-tabs-3'>${i18n.t('shortcuts.tab-title')}&lt;/a>&lt;/li>
+      &lt;/ul>
+
+      &lt;div id='app-info-tabs-1' class='info-tabs scrollable' style='padding-top: 1.2em;'>
+        &lt;select id='info-popup-module-select' name='info-popup-module-select'>&lt;/select>
+
+        &lt;div id='app-info-module-description' style='padding-top: 1em;'>
+        ${moduleDescription}
+        &lt;/div>
+
+        &lt;div id='app-info-module-info' style='margin-top: 1.5em; padding-top: 1em; border-top: 1px solid var(--border-color)'>
+        ${moduleInfo}
+        &lt;/div>
+      &lt;/div>
+
+      &lt;div id='app-info-tabs-2' class='info-tabs scrollable'>
+        &lt;h2>${i18n.t("general.about-ezra-bible-app")}&lt;/h2>
+        &lt;p>${i18n.t("general.general-app-info")}&lt;/p>
+
+        ${i18n.t("general.website")}: &lt;a class='external' href='https://ezrabibleapp.net'>ezrabibleapp.net&lt;/a>&lt;br>
+        GitHub: &lt;a class='external' href='https://github.com/ezra-bible-app/ezra-bible-app'>github.com/ezra-bible-app/ezra-bible-app&lt;/a>
+
+        &lt;h2>${i18n.t("general.developers")}&lt;/h2>
+        &lt;a class='external' href='https://github.com/tobias-klein'>Tobias Klein (Maintainer)&lt;/a>&lt;br>
+        &lt;a class='external' href='https://github.com/zhuiks'>Evgen Kucherov&lt;/a>
+
+        &lt;h2>${i18n.t("general.translators")}&lt;/h2>
+        &lt;a class='external' href='https://github.com/tobias-klein'>Tobias Klein (English, German)&lt;/a>&lt;br>
+        &lt;a class='external' href='https://gitlab.com/lafricain79'>Br Cyrille (French)&lt;/a>&lt;br>
+        &lt;a class='external' href='https://github.com/lemtom'>Tom Lemmens (French, Dutch)&lt;/a>&lt;br>
+        &lt;a class='external' href='https://github.com/reyespinosa1996'>Reinaldo R. Espinosa (Spanish)&lt;/a>&lt;br>
+        &lt;a class='external' href='https://github.com/MartinIIOT'>MartinIIOT (Slovakian)&lt;/a>&lt;br>
+        &lt;a class='external' href='https://github.com/debritto'>Christian De Britto (Brazilian Portuguese)&lt;/a>&lt;br>
+        &lt;a class='external' href='https://github.com/zhuiks'>Evgen Kucherov (Ukrainian, Russian)&lt;/a>&lt;br>
+        &lt;a class='external' href='https://github.com/augustin-colesnic'>Augustin Colesnic (Romanian)&lt;/a>&lt;br>
+        &lt;a class='external' href='https://github.com/msavli'>Marjan Šavli (Slovenian)&lt;/a>&lt;br>
+
+        &lt;h2>${i18n.t("general.versions-and-paths")}&lt;/h2>
+        &lt;table>
+          &lt;tr>&lt;td style='width: 15em;'>${i18n.t("general.application-version")}:&lt;/td>&lt;td>${version}&lt;/td>&lt;/tr>
+          &lt;tr>&lt;td>${i18n.t("general.git-commit")}:&lt;/td>&lt;td>${gitCommit}&lt;/td>&lt;/tr>
+          &lt;tr>&lt;td>${i18n.t("general.sword-version")}:&lt;/td>&lt;td>${swordVersion}&lt;/td>&lt;/tr>
+          ${chromiumVersionLine}
+          &lt;tr>&lt;td>${i18n.t("general.database-path")}:&lt;/td>&lt;td>${databasePath}&lt;/td>&lt;/tr>
+          &lt;tr>&lt;td>${i18n.t("general.database-size")}:&lt;/td>&lt;td>${databaseSize}&lt;/td>&lt;/tr>
+          &lt;tr>&lt;td>${i18n.t("general.config-file-path")}:&lt;/td>&lt;td>${configFilePath}&lt;/td>&lt;/tr>
+          &lt;tr>&lt;td>${i18n.t("general.sword-path")}:&lt;/td>&lt;td>${swordPath}&lt;/td>&lt;/tr>
+        &lt;/table>
+
+        &lt;h2>${i18n.t("cloud-sync.cloud-sync-info")}&lt;/h2>
+        &lt;table>
+          &lt;tr>&lt;td style='width: 15em;'>${i18n.t("dropbox.last-dropbox-sync-time")}:&lt;/td>&lt;td>${lastCloudSyncTime}&lt;/td>&lt;/tr>
+          &lt;tr>&lt;td style='width: 15em;'>${i18n.t("dropbox.last-dropbox-sync-result")}:&lt;/td>&lt;td>${lastCloudSyncResult}&lt;/td>&lt;/tr>
+          &lt;tr>&lt;td style='width: 15em;'>${i18n.t("dropbox.last-dropbox-download-time")}:&lt;/td>&lt;td>${lastCloudDownloadTime}&lt;/td>&lt;/tr>
+          &lt;tr>&lt;td style='width: 15em;'>${i18n.t("dropbox.last-dropbox-upload-time")}:&lt;/td>&lt;td>${lastCloudUploadTime}&lt;/td>&lt;/tr>
+        &lt;/table>
+
+        &lt;div id="info-popup-export">
+          &lt;h2>${i18n.t("general.export")}&lt;/h2>
+          &lt;p>
+            &lt;button id="export-user-data-button" title="${exportUserDataHint}" style="padding: 0.5em;" class="fg-button ui-state-default ui-corner-all" i18n="general.export-user-data-action">
+              ${i18n.t("general.export-user-data-action")}
+            &lt;/button>
+
+            &lt;i id="user-data-export-result" class="fas fa-check fa-lg" style="display: none; margin-left: 0.5em; color: var(--checkmark-success-color);">&lt;/i>
+          &lt;/p>
+        &lt;/div>
+      &lt;/div>
+
+      &lt;div id='app-info-tabs-3' class='info-tabs scrollable'>
+       &lt;h2>${i18n.t("shortcuts.description")}&lt;/h2>
+        &lt;table role="table" id="info-table-shortcuts">
+
+          &lt;tr>
+            &lt;th class="info-tab-section-title">${i18n.t("shortcuts.summary.font-section-title")}&lt;/th>
+          &lt;/tr>
+          
+          &lt;tr>&lt;td>${i18n.t("shortcuts.summary.increase-current-font-size")}&lt;/td>&lt;td>&lt;code>${i18n.t("shortcuts.shortcut.increase-current-font-size")}&lt;/code>&lt;/td>&lt;/tr>
+          &lt;tr>&lt;td>${i18n.t("shortcuts.summary.decrease-current-font-size")}&lt;/td>&lt;td>&lt;code>${i18n.t("shortcuts.shortcut.decrease-current-font-size")}&lt;/code>&lt;/td>&lt;/tr>
+          &lt;tr>&lt;td>${i18n.t("shortcuts.summary.reset-font-size-to-default")}&lt;/td>&lt;td>&lt;code>${i18n.t("shortcuts.shortcut.reset-font-size-to-default")}&lt;/code>&lt;/td>&lt;/tr>
+
+          &lt;tr>
+            &lt;th class="info-tab-section-title">${i18n.t("shortcuts.summary.current-tab-search-section-title")}&lt;/th>
+          &lt;/tr>
+          
+          &lt;tr>&lt;td>${i18n.t("shortcuts.summary.in-tab-search")}&lt;/td>&lt;td>&lt;code>${i18n.t("shortcuts.shortcut.in-tab-search")}&lt;/code>&lt;/td>&lt;/tr>
+          &lt;tr>&lt;td>${i18n.t("shortcuts.summary.hide-in-tab-search-form")}&lt;/td>&lt;td>&lt;code>${i18n.t("shortcuts.shortcut.hide-in-tab-search-form")}&lt;/code>&lt;/td>&lt;/tr>
+          &lt;tr>&lt;td>${i18n.t("shortcuts.summary.jump-to-next-search-occurance")}&lt;/td>&lt;td>&lt;code>${i18n.t("shortcuts.shortcut.jump-to-next-search-occurance")}&lt;/code>&lt;/td>&lt;/tr>
+          &lt;tr>&lt;td>${i18n.t("shortcuts.summary.jump-to-previous-occurance")}&lt;/td>&lt;td>&lt;code>${i18n.t("shortcuts.shortcut.jump-to-previous-occurance")}&lt;/code>&lt;/td>&lt;/tr>
+
+          &lt;tr>
+            &lt;th class="info-tab-section-title">${i18n.t("shortcuts.summary.miscellaneous-section-title")}&lt;/th>
+          &lt;/tr>
+          
+          &lt;tr>&lt;td>${i18n.t("shortcuts.summary.previous-chapter")}&lt;/td>&lt;td>&lt;code>&lt;i class="fa-solid fa-arrow-left-long">&lt;/i>&lt;/code>&lt;/td>&lt;/tr>
+          &lt;tr>&lt;td>${i18n.t("shortcuts.summary.next-chapter")}&lt;/td>&lt;td>&lt;code>&lt;i class="fa-solid fa-arrow-right-long">&lt;/i>&lt;/code>&lt;/td>&lt;/tr>
+          &lt;tr>&lt;td>${i18n.t("shortcuts.summary.select-all-verses")}&lt;/td>&lt;td>&lt;code>${i18n.t("shortcuts.shortcut.select-all-verses")}&lt;/code>&lt;/td>&lt;/tr>
+          &lt;tr>&lt;td>${i18n.t("shortcuts.summary.copy-selected-verses-to-clipboard")}&lt;/td>&lt;td>&lt;code>${i18n.t("shortcuts.shortcut.copy-selected-verses-to-clipboard")}&lt;/code>&lt;/td>&lt;/tr>
+          &lt;tr>&lt;td>${i18n.t("shortcuts.summary.enable-dynamic-strongs-display")}&lt;/td>&lt;td>&lt;code>${i18n.t("shortcuts.shortcut.enable-dynamic-strongs-display")}&lt;/code>&lt;/td>&lt;/tr>
+          &lt;tr>&lt;td>${i18n.t("shortcuts.summary.open-new-tab")}&lt;/td>&lt;td>&lt;code>${i18n.t("shortcuts.shortcut.open-new-tab")}&lt;/code>&lt;/td>&lt;/tr>
+          ${toggleFullScreenLine}
+         
+        &lt;/table>
+      &lt;/div>
+    &lt;/div>`;
+
+    var dialogWidth = uiHelper.getMaxDialogWidth();
+    var dialogHeight = 550;
+    var draggable = true;
+
+    var offsetLeft = ($(window).width() - dialogWidth) / 2;
+    var position = [offsetLeft, 120];
+
+    let dialogOptions = uiHelper.getDialogOptions(dialogWidth, dialogHeight, draggable, position);
+    dialogOptions.title = i18n.t('general.module-application-info');
+
+    $('#info-popup').dialog(dialogOptions);
+    $('#info-popup-content').empty();
+    $('#info-popup-content').html(appInfo.innerHTML);
+    $('#app-info-tabs').tabs({ heightStyle: "fill" });
+
+    const MODULE_SELECT_WIDTH = 450;
+    let moduleSelect = document.getElementById('info-popup-content').querySelector('#info-popup-module-select');
+
+    await moduleSelectHelper.initModuleSelect(moduleSelect, currentModuleId, MODULE_SELECT_WIDTH, (selectedValue) => {
+      this.updateModuleSummary(selectedValue);
+    });
+
+    if (this.platformHelper.isElectron()) {
+      document.getElementById('export-user-data-button').addEventListener('click', async () => {
+        var dialogTitle = i18n.t("general.export-user-data-action");
+        var filePath = await exportHelper.showSaveDialog('User_data_export', 'csv', dialogTitle);
+
+        await ipcDb.exportUserData(filePath);
+
+        $('#user-data-export-result').fadeIn();
+        await sleep(3000);
+        $('#user-data-export-result').fadeOut();
+      });
+    } else {
+      // We hide the export section on Cordova, because the function is not supported there.
+      document.getElementById('info-popup-export').style.display = 'none';
+    }
+
+    uiHelper.configureButtonStyles('#info-popup-content');
+
+    Mousetrap.bind('esc', () => { $('#info-popup').dialog("close"); });
+
+    $('#info-popup').dialog("open");
+  }
+
+  async updateModuleSummary(moduleCode) {
+    const moduleDescription = await swordModuleHelper.getModuleDescription(moduleCode);
+    const moduleInfo = await swordModuleHelper.getModuleInfo(moduleCode, false, false);
+
+    let moduleDescriptionContainer = document.querySelector('#app-info-module-description');
+    let moduleInfoContainer = document.querySelector('#app-info-module-info');
+
+    moduleDescriptionContainer.innerHTML = moduleDescription;
+    moduleInfoContainer.innerHTML = moduleInfo;
+  }
+
+  enableCurrentAppInfoButton(tabIndex = undefined) {
+    var currentVerseListMenu = app_controller.getCurrentVerseListMenu(tabIndex);
+    var appInfoButton = currentVerseListMenu.find('.app-info-button');
+    appInfoButton.removeClass('ui-state-disabled');
+
+    var tabId = app_controller.tab_controller.getSelectedTabId(tabIndex);
+    if (tabId !== undefined) {
+      uiHelper.configureButtonStyles('#' + tabId);
+    }
+  }
+
+  disableCurrentAppInfoButton() {
+    var currentVerseListMenu = app_controller.getCurrentVerseListMenu();
+    var appInfoButton = currentVerseListMenu.find('.app-info-button');
+    appInfoButton.addClass('ui-state-disabled');
+  }
+}
+
+module.exports = InfoPopup;
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+            </div>
+            
+        </div>
+        <div id="side-nav" class="side-nav">
+        </div>
+    </div>
+<script src="scripts/app.min.js"></script>
+<script>PR.prettyPrint();</script>
+<script src="scripts/linenumber.js"> </script>
+
+
+</body>
+</html>

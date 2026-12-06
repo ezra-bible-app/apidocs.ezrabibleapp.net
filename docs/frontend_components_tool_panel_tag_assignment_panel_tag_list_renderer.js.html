@@ -1,0 +1,563 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ezra Bible App Design Docs frontend/components/tool_panel/tag_assignment_panel/tag_list_renderer.js</title>
+
+  <script src="https://cdn.jsdelivr.net/gh/google/code-prettify@master/loader/run_prettify.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="./build/entry.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <!--[if lt IE 9]>
+    <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+  <![endif]-->
+  <link href="https://fonts.googleapis.com/css?family=Roboto:100,400,700|Inconsolata,700" rel="stylesheet">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css" integrity="sha384-UHRtZLI+pbxtHCWp1t77Bi1L4ZtiqrqD80Kn4Z8NTSRyMA2Fd33n5dQ8lWUE00s/" crossorigin="anonymous">
+  <link type="text/css" rel="stylesheet" href="https://jmblog.github.io/color-themes-for-google-code-prettify/themes/tomorrow-night.min.css">
+  <link type="text/css" rel="stylesheet" href="styles/app.min.css">
+  <link type="text/css" rel="stylesheet" href="styles/iframe.css">
+  <link type="text/css" rel="stylesheet" href="style.css">
+  <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+  
+</head>
+
+
+
+<body class="layout small-header">
+    <div id="stickyNavbarOverlay"></div>
+    
+
+<div class="top-nav">
+    <div class="inner">
+        <a id="hamburger" role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </a>
+        <div class="logo">
+            
+             
+                <a href="index.html">
+                    <h1 class="navbar-item">Ezra Bible App Design Documentation</h1>
+                </a>
+            
+        </div>
+        <div class="menu">
+            
+            <div class="navigation">
+                <a
+                    href="index.html"
+                    class="link"
+                >
+                    Documentation
+                </a>
+                
+                 
+                    
+                        <a
+                            class="link user-link "
+                            href="https://github.com/ezra-bible-app/ezra-bible-app"
+                        >
+                            GitHub repo
+                        </a>
+                    
+                        <a
+                            class="link user-link "
+                            href="https://ezrabibleapp.net"
+                        >
+                            Project website
+                        </a>
+                    
+                
+                
+            </div>
+        </div>
+    </div>
+</div>
+    <div id="main">
+        <div
+            class="sidebar "
+            id="sidebarNav"
+        >
+            
+            <nav>
+                
+                    <h2><a href="index.html">Documentation</a></h2><div class="category"><h3>Classes</h3><ul><li><a href="AssistantCheckbox.html">AssistantCheckbox</a></li><li><a href="AssistantStepsAddModules.html">AssistantStepsAddModules</a></li><li><a href="AssistantStepsRemoveModules.html">AssistantStepsRemoveModules</a></li><li><a href="CloudModuleHelper.html">CloudModuleHelper</a></li><li><a href="CloudSyncDropboxAdapter.html">CloudSyncDropboxAdapter</a></li><li><a href="CloudSyncNextcloudAdapter.html">CloudSyncNextcloudAdapter</a></li><li><a href="CloudSyncProviderRegistry.html">CloudSyncProviderRegistry</a></li><li><a href="CloudSyncSettingsService.html">CloudSyncSettingsService</a></li><li><a href="CloudSyncStatusService.html">CloudSyncStatusService</a></li><li><a href="ConfigOption.html">ConfigOption</a></li><li><a href="CordovaPlatform.html">CordovaPlatform</a></li><li><a href="CustomModuleRepoController.html">CustomModuleRepoController</a></li><li><a href="CustomRepositoryHelper.html">CustomRepositoryHelper</a></li><li><a href="DbHelper.html">DbHelper</a></li><li><a href="DropboxSync.html">DropboxSync</a></li><li><a href="ElectronPlatform.html">ElectronPlatform</a></li><li><a href="HierarchicalObjectCache.html">HierarchicalObjectCache</a></li><li><a href="I18nIpcBackend.html">I18nIpcBackend</a></li><li><a href="IPC.html">IPC</a></li><li><a href="InfoPopup.html">InfoPopup</a></li><li><a href="IpcDb.html">IpcDb</a></li><li><a href="IpcDbHandler.html">IpcDbHandler</a></li><li><a href="IpcGeneral.html">IpcGeneral</a></li><li><a href="IpcGeneralHandler.html">IpcGeneralHandler</a></li><li><a href="IpcI18n.html">IpcI18n</a></li><li><a href="IpcI18nHandler.html">IpcI18nHandler</a></li><li><a href="IpcMain.html">IpcMain</a></li><li><a href="IpcNsi.html">IpcNsi</a></li><li><a href="IpcNsiHandler.html">IpcNsiHandler</a></li><li><a href="IpcRenderer.html">IpcRenderer</a></li><li><a href="IpcSettings.html">IpcSettings</a></li><li><a href="IpcSettingsHandler.html">IpcSettingsHandler</a></li><li><a href="ItemListManager.html">ItemListManager</a></li><li><a href="LoadingIndicator.html">LoadingIndicator</a></li><li><a href="LocaleSwitch.html">LocaleSwitch</a></li><li><a href="NewReleaseChecker.html">NewReleaseChecker</a></li><li><a href="NextcloudSync.html">NextcloudSync</a></li><li><a href="OpenScripturesHebrewMorphologyParser.html">OpenScripturesHebrewMorphologyParser</a></li><li><a href="PackardGreekMorphologyParser.html">PackardGreekMorphologyParser</a></li><li><a href="PanelButtons.html">PanelButtons</a></li><li><a href="ReferenceBoxHelper.html">ReferenceBoxHelper</a></li><li><a href="RemoteFileSync.html">RemoteFileSync</a></li><li><a href="RobinsonGreekMorphologyParser.html">RobinsonGreekMorphologyParser</a></li><li><a href="SelectOption.html">SelectOption</a></li><li><a href="SingleWordHighlighter.html">SingleWordHighlighter</a></li><li><a href="StartupProfiling.html">StartupProfiling</a></li><li><a href="StepInstall.html">StepInstall</a></li><li><a href="StepRemove.html">StepRemove</a></li><li><a href="StrongsIndexHelper.html">StrongsIndexHelper</a></li><li><a href="Tab.html">Tab</a></li><li><a href="TagDistributionMatrix.html">TagDistributionMatrix</a></li><li><a href="TagGroupAssignmentList.html">TagGroupAssignmentList</a></li><li><a href="TagGroupList.html">TagGroupList</a></li><li><a href="TagGroupManager.html">TagGroupManager</a></li><li><a href="TagList.html">TagList</a></li><li><a href="TagListMenu.html">TagListMenu</a></li><li><a href="TagManager.html">TagManager</a></li><li><a href="TagStatistics.html">TagStatistics</a></li><li><a href="TagStore.html">TagStore</a></li><li><a href="TextField.html">TextField</a></li><li><a href="UiHelper.html">UiHelper</a></li><li><a href="UnlockDialog.html">UnlockDialog</a></li><li><a href="UpdateRepositories.html">UpdateRepositories</a></li><li><a href="VerseBox.html">VerseBox</a></li><li><a href="VerseBoxHelper.html">VerseBoxHelper</a></li><li><a href="VerseContextController.html">VerseContextController</a></li><li><a href="VerseContextMenu.html">VerseContextMenu</a></li><li><a href="VerseReferenceHelper.html">VerseReferenceHelper</a></li><li><a href="VerseSearch.html">VerseSearch</a></li><li><a href="VinesHelper.html">VinesHelper</a></li><li><a href="module-FuzzySearch-FuzzySearch.html">FuzzySearch</a></li><li><a href="module-ModuleAssistant-ModuleAssistant.html">ModuleAssistant</a></li><li><a href="module-StepLanguages-StepLanguages.html">StepLanguages</a></li><li><a href="module-StepModulesRemove-StepModulesRemove.html">StepModulesRemove</a></li><li><a href="module-StepModules-StepModules.html">StepModules</a></li><li><a href="module-StepRepositories-StepRepositories.html">StepRepositories</a></li></ul><h3>Global</h3><ul><li><a href="global.html#REPOSITORY_NAMES">REPOSITORY_NAMES</a></li><li><a href="global.html#SWORD_MODULE_TYPE">SWORD_MODULE_TYPE</a></li><li><a href="global.html#createCloudStorageProvider">createCloudStorageProvider</a></li><li><a href="global.html#createSyncProvider">createSyncProvider</a></li><li><a href="global.html#crypto">crypto</a></li><li><a href="global.html#getActiveCloudSyncProvider">getActiveCloudSyncProvider</a></li><li><a href="global.html#getCachedItem">getCachedItem</a></li><li><a href="global.html#getLanguageCode">getLanguageCode</a></li><li><a href="global.html#getModuleKey">getModuleKey</a></li><li><a href="global.html#hasCloudStorageCredentials">hasCloudStorageCredentials</a></li><li><a href="global.html#listCheckboxSection">listCheckboxSection</a></li><li><a href="global.html#saveSyncState">saveSyncState</a></li><li><a href="global.html#subscribe">subscribe</a></li></ul></div><div class="category"><h2>Component</h2><h3>Modules</h3><ul><li><a href="module-FuzzySearch.html">FuzzySearch</a></li><li><a href="module-ModuleAssistant.html">ModuleAssistant</a></li><li><a href="module-StepLanguages.html">StepLanguages</a></li><li><a href="module-StepModules.html">StepModules</a></li><li><a href="module-StepModulesRemove.html">StepModulesRemove</a></li><li><a href="module-StepRepositories.html">StepRepositories</a></li></ul><h3>Classes</h3><ul><li><a href="AssignLastTagButton.html">AssignLastTagButton</a></li><li><a href="BookSelectionMenu.html">BookSelectionMenu</a></li><li><a href="CommentaryPanel.html">CommentaryPanel</a></li><li><a href="DictionaryPanel.html">DictionaryPanel</a></li><li><a href="DocxExport.html">DocxExport</a></li><li><a href="EmojiButtonTrigger.html">EmojiButtonTrigger</a></li><li><a href="ExactPhraseHighlighter.html">ExactPhraseHighlighter</a></li><li><a href="NavigationPane.html">NavigationPane</a></li><li><a href="NoteFilesPanel.html">NoteFilesPanel</a></li><li><a href="OptionsMenu.html">OptionsMenu</a></li><li><a href="StrongsOccurrencesHelper.html">StrongsOccurrencesHelper</a></li><li><a href="SwordNotes.html">SwordNotes</a></li><li><a href="TabSearch.html">TabSearch</a></li><li><a href="TagAssignmentPanel.html">TagAssignmentPanel</a></li><li><a href="TagDialogManager.html">TagDialogManager</a></li><li><a href="TagListFilter.html">TagListFilter</a></li><li><a href="TagListRenderer.html">TagListRenderer</a></li><li><a href="TagOperationsManager.html">TagOperationsManager</a></li><li><a href="TagSelectionMenu.html">TagSelectionMenu</a></li><li><a href="TextSizeSettings.html">TextSizeSettings</a></li><li><a href="TranslationComparison.html">TranslationComparison</a></li><li><a href="VerseListPopup.html">VerseListPopup</a></li><li><a href="VerseSelection.html">VerseSelection</a></li><li><a href="VerseStatisticsChart.html">VerseStatisticsChart</a></li><li><a href="VinesHelper.html">VinesHelper</a></li><li><a href="WordStudyPanel.html">WordStudyPanel</a></li></ul></div><div class="category"><h2>Controller</h2><h3>Modules</h3><ul><li><a href="module-clipboardController.html">clipboardController</a></li><li><a href="module-cloudSyncController.html">cloudSyncController</a></li><li><a href="module-cloudZipInstallController.html">cloudZipInstallController</a></li><li><a href="module-customRepoController.html">customRepoController</a></li><li><a href="module-eventController.html">eventController</a></li><li><a href="module-fullscreenController.html">fullscreenController</a></li><li><a href="module-i18nController.html">i18nController</a></li><li><a href="module-moduleUpdateController.html">moduleUpdateController</a></li><li><a href="module-referenceVerseController.html">referenceVerseController</a></li><li><a href="module-verseListController.html">verseListController</a></li></ul><h3>Classes</h3><ul><li><a href="AppController.html">AppController</a></li><li><a href="MobileTabController.html">MobileTabController</a></li><li><a href="ModuleSearchController.html">ModuleSearchController</a></li><li><a href="NotesController.html">NotesController</a></li><li><a href="TabController.html">TabController</a></li><li><a href="TextController.html">TextController</a></li><li><a href="ThemeController.html">ThemeController</a></li><li><a href="TranslationController.html">TranslationController</a></li><li><a href="WordStudyController.html">WordStudyController</a></li></ul><h3>Global</h3><ul><li><a href="global.html#generateDocument">generateDocument</a></li><li><a href="global.html#saveWordDocument">saveWordDocument</a></li></ul></div><div class="category"><h2>Helper</h2><h3>Modules</h3><ul><li><a href="module-cloudSyncConfigHelper.html">cloudSyncConfigHelper</a></li><li><a href="module-rtf_helper.html">rtf_helper</a></li><li><a href="module-sword_module_helper.html">sword_module_helper</a></li><li><a href="module-sword_url_helper.html">sword_url_helper</a></li><li><a href="module-verse_list_title_helper.html">verse_list_title_helper</a></li></ul></div><div class="category"><h2>Model</h2><h3><a href="global.html">Global</a></h3></div><div class="category"><h2>Startup</h2><h3>Modules</h3><ul><li><a href="module-ezra_init.html">ezra_init</a></li><li><a href="module-platform_init.html">platform_init</a></li></ul><h3>Classes</h3><ul><li><a href="Startup.html">Startup</a></li></ul></div><div class="category"><h2>Utility</h2><h3>Modules</h3><ul><li><a href="module-cloudSyncProvider.html">cloudSyncProvider</a></li><li><a href="module-emojiHelper.html">emojiHelper</a></li><li><a href="module-ezraHelper.html">ezraHelper</a></li><li><a href="module-fsHelper.html">fsHelper</a></li><li><a href="module-i18NHelper.html">i18NHelper</a></li><li><a href="module-languageMapper.html">languageMapper</a></li></ul></div>
+                
+            </nav>
+        </div>
+        <div class="core" id="main-content-wrapper">
+            <div class="content">
+                <header class="page-title">
+                    <p>Source</p>
+                    <h1>frontend/components/tool_panel/tag_assignment_panel/tag_list_renderer.js</h1>
+                </header>
+                
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/* This file is part of Ezra Bible App.
+
+   Copyright (C) 2019 - 2026 Ezra Bible App Development Team &lt;contact@ezrabibleapp.net>
+
+   Ezra Bible App is free software: you can redistribute it and/or modify
+   it under the terms of the GNU General Public License as published by
+   the Free Software Foundation, either version 2 of the License, or
+   (at your option) any later version.
+
+   Ezra Bible App is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+   See the GNU General Public License for more details.
+
+   You should have received a copy of the GNU General Public License
+   along with Ezra Bible App. See the file LICENSE.
+   If not, see &lt;http://www.gnu.org/licenses/>. */
+
+/**
+ * The TagListRenderer handles rendering tag lists with lazy loading for improved performance.
+ * 
+ * @category Component
+ */
+class TagListRenderer {
+  /**
+   * Constructs a new TagListRenderer
+   * 
+   * @param {Object} tagsController - Reference to the tags controller
+   */
+  constructor(tagsController) {
+    this.tagsController = tagsController;
+    this.tagBatchSize = 50; // Number of tags to load at once
+    this.currentTagIndex = 0; // Current position in the tag list
+    this.fullTagList = []; // Complete list of tags
+    this.fullTagStatistics = {}; // Complete tag statistics
+    this.isLoadingTags = false; // Flag to prevent multiple load operations
+    this.scrollListenerAdded = false; // Flag to track if scroll listener is added
+    this.isBookView = false; // Flag to track if we're in book view
+    this.virtualHeightContainer = null; // Container for virtual scrolling
+    this.averageTagHeight = platformHelper.isMobile() ? 2.5 : 2; // Fixed estimate for tag height in em
+
+    this.assignTagHint = i18n.t('tags.assign-tag-hint');
+    this.removeTagAssignmentLabel = i18n.t('tags.remove-tag-assignment');
+    this.assignTagLabel = i18n.t('tags.assign-tag');
+
+    // Track which tags have been rendered to avoid duplicates
+    this.renderedTagIds = new Set();
+  }
+
+  /**
+   * Render the tags with lazy loading
+   * 
+   * @param {Array} tagList - The complete list of tags to render
+   * @param {Object} tagStatistics - Tag statistics
+   * @param {boolean} isBook - Whether we're in book view
+   * @returns {Promise&lt;void>}
+   */
+  async renderTags(tagList, tagStatistics, isBook=false) {
+    if (!Array.isArray(tagList)) return;
+
+    const globalTagsBoxEl = document.getElementById('tags-content-global');
+    
+    // Store the full tag list and statistics for lazy loading
+    this.fullTagList = tagList;
+    this.fullTagStatistics = tagStatistics;
+    this.currentTagIndex = 0;
+    this.isBookView = isBook;
+    
+    // Clear the container and reset rendered tags tracking
+    globalTagsBoxEl.innerHTML = '';
+    this.renderedTagIds.clear();
+    
+    // Add scroll listener if not already added
+    if (!this.scrollListenerAdded) {
+      this.initLazyLoading();
+      this.scrollListenerAdded = true;
+    }
+    
+    // Load the first batch of tags
+    await this.loadMoreTags();
+    
+    // Update UI elements
+    await app_controller.tag_statistics.refreshBookTagStatistics(
+      tagList, 
+      tagStatistics, 
+      app_controller.tab_controller.getTab().getBook()
+    );
+    
+    uiHelper.configureButtonStyles('#tags-content');
+
+    // Update tag states and counts
+    this.tagsController.updateTagsViewAfterVerseSelection(true);
+    this.updateTagCountAfterRendering(isBook);
+    await this.tagsController.updateTagUiBasedOnTagAvailability(tagList.length);
+
+    this.hideTagListLoadingIndicator();
+  }
+
+  getTagButtonTitle(versesSelected, isTagActiveInSelection) {
+    let tagButtonTitle;
+
+    if (!versesSelected) {
+      // No verses selected - use hint text
+      tagButtonTitle = this.assignTagHint;
+    } else if (isTagActiveInSelection) {
+      // Verses selected and tag is active
+      tagButtonTitle = this.removeTagAssignmentLabel;
+    } else {
+      // Verses selected but tag is not active
+      tagButtonTitle = this.assignTagLabel;
+    }
+
+    return tagButtonTitle;
+  }
+
+  /**
+   * Generate HTML for a subset of tags
+   * 
+   * @param {Array} tagList - List of tags to render
+   * @param {Object} tagStatistics - Tag statistics
+   * @returns {string} HTML string
+   */
+  generateTagListHtml(tagList, tagStatistics) {
+    // Get currently selected verse tags
+    const versesSelected = app_controller.verse_selection.getSelectedVerseBoxes().length > 0;
+    let selectedVerseTags = [];
+    
+    if (versesSelected) {
+      selectedVerseTags = app_controller.verse_selection.getCurrentSelectionTags();
+    }
+    
+    let html = '';
+    tagList.forEach(tag => {
+      const tagStats = tagStatistics[tag.id] || { bookCount: 0, globalCount: 0 };
+      const bookCount = tagStats.bookAssignmentCount;
+      const globalCount = tagStats.globalAssignmentCount;
+      const isAssigned = bookCount > 0;
+      const tagCounts = this.isBookView ? (bookCount + ' | ' + globalCount) : globalCount;
+      const lastUsedTimestamp = parseInt(tag.lastUsed || 0);
+      const cbId = 'tag-' + tag.id;
+      
+      // Check if this tag is in the current verse selection and if it's fully assigned
+      let isTagActiveInSelection = false;
+      let isTagPartialInSelection = false;
+      let postfixHtml = '';
+      
+      if (versesSelected) {
+        selectedVerseTags.forEach(selectedTag => {
+          if (selectedTag.title === tag.title) {
+            if (selectedTag.complete) {
+              isTagActiveInSelection = true;
+            } else {
+              isTagPartialInSelection = true;
+              postfixHtml = '&amp;nbsp;*';
+            }
+          }
+        });
+      }
+      
+      // Determine tag button state and title
+      let tagButtonTitle;
+
+      tagButtonTitle = this.getTagButtonTitle(versesSelected, isTagActiveInSelection);
+
+      // Set classes for the tag button
+      const tagButtonClass = isTagActiveInSelection ? 'active' : '';
+      
+      // Add disabled class when no verses are selected
+      const disabledClass = !versesSelected ? 'disabled' : '';
+      
+      const tagLabelClass = isAssigned ? 'cb-label-assigned' : '';
+      const tagLabelUnderline = isTagPartialInSelection ? 'underline' : '';
+
+      html += `
+        &lt;div class="checkbox-tag" tag-id="${tag.id}" book-assignment-count="${bookCount}" global-assignment-count="${globalCount}" last-used-timestamp="${lastUsedTimestamp}">
+          &lt;i id="${cbId}" class="fas fa-tag tag-button button-small ${tagButtonClass} ${disabledClass}" title="${tagButtonTitle}">&lt;/i>
+          
+          &lt;div class="cb-input-label-stats">
+            &lt;span class="cb-label ${tagLabelClass} ${tagLabelUnderline}">${tag.title}&lt;/span>
+            &lt;span class="cb-label-tag-assignment-count" id="cb-label-tag-assignment-count-${tag.id}">(${tagCounts})&lt;/span>
+            &lt;span class="cb-label-postfix">${postfixHtml}&lt;/span>
+          &lt;/div>
+          
+          &lt;i title="${i18n.t('tags.edit-tag')}" class="fas fa-pen edit-icon edit-button button-small">&lt;/i>
+          &lt;i title="${i18n.t('tags.delete-tag')}" class="fas fa-trash-alt delete-icon delete-button button-small">&lt;/i>
+        &lt;/div>
+      `;
+    });
+    return html;
+  }
+
+  /**
+   * Initialize lazy loading for tags
+   */
+  initLazyLoading() {
+    const tagsPanel = document.getElementById('tags-content-global');
+    
+    // Calculate estimated total height based on tag count
+    const estimatedTotalHeight = this.fullTagList.length * this.averageTagHeight;
+    
+    // Create a fixed-size virtual height container
+    this.virtualHeightContainer = document.createElement('div');
+    this.virtualHeightContainer.className = 'virtual-height-container';
+    this.virtualHeightContainer.style.height = estimatedTotalHeight + 'em';
+    this.virtualHeightContainer.style.position = 'absolute';
+    this.virtualHeightContainer.style.visibility = 'hidden';
+    this.virtualHeightContainer.style.top = '0';
+    this.virtualHeightContainer.style.left = '0';
+    this.virtualHeightContainer.style.width = '1px';
+    this.virtualHeightContainer.style.pointerEvents = 'none';
+    tagsPanel.appendChild(this.virtualHeightContainer);
+    
+    // Add scroll event listener with throttling
+    let lastScrollTime = 0;
+    const scrollThrottle = 50; // ms
+    
+    tagsPanel.addEventListener('scroll', () => {
+      const now = Date.now();
+      if (now - lastScrollTime &lt; scrollThrottle || this.isLoadingTags) return;
+      lastScrollTime = now;
+      
+      const scrollPosition = tagsPanel.scrollTop;
+      const scrollHeight = tagsPanel.scrollHeight;
+      
+      // Calculate virtual position and ratio
+      const virtualScrollPosition = (scrollPosition / scrollHeight) * estimatedTotalHeight;
+      const virtualScrollRatio = virtualScrollPosition / estimatedTotalHeight;
+      
+      // Determine which chunk of tags should be loaded
+      const targetTagIndex = Math.floor(virtualScrollRatio * this.fullTagList.length);
+      
+      // Load more tags if needed
+      if (targetTagIndex + this.tagBatchSize > this.currentTagIndex &amp;&amp; 
+          this.currentTagIndex &lt; this.fullTagList.length) {
+        this.loadMoreTags(scrollPosition, virtualScrollRatio);
+      }
+    });
+  }
+
+  /**
+   * Load more tags as the user scrolls
+   * 
+   * @param {number|null} savedScrollPosition - Current scroll position to maintain
+   * @param {number|null} virtualScrollRatio - Ratio for calculating proper scroll position
+   * @returns {Promise&lt;void>}
+   */
+  async loadMoreTags(savedScrollPosition = null, virtualScrollRatio = null) {
+    // Don't load if we're already loading or if we've loaded all tags
+    if (this.isLoadingTags || this.currentTagIndex >= this.fullTagList.length) {
+      return;
+    }
+    
+    this.isLoadingTags = true;
+    
+    // Get the tags panel
+    const tagsPanel = document.getElementById('tags-content-global');
+    
+    // Save current scroll metrics
+    const viewportHeight = tagsPanel.clientHeight;
+    const originalScrollTop = savedScrollPosition !== null ? savedScrollPosition : tagsPanel.scrollTop;
+    
+    // Calculate the batch of tags to load
+    const endIndex = Math.min(this.currentTagIndex + this.tagBatchSize, this.fullTagList.length);
+    const tagsToLoad = this.fullTagList.slice(this.currentTagIndex, endIndex);
+    
+    // Generate HTML for this batch
+    const tagListHtml = this.generateTagListHtml(tagsToLoad, this.fullTagStatistics);
+    
+    // Append the new tags to the container, but skip duplicates
+    const tempContainer = document.createElement('div');
+    tempContainer.innerHTML = tagListHtml;
+
+    while (tempContainer.firstChild) {
+      const node = tempContainer.firstChild;
+      // Ensure it is a tag element and check for duplicates
+      const isCheckboxTag = node.classList &amp;&amp; node.classList.contains('checkbox-tag');
+      if (isCheckboxTag) {
+        const tagIdAttr = node.getAttribute('tag-id');
+        const tagId = tagIdAttr ? parseInt(tagIdAttr) : null;
+
+        if (tagId !== null) {
+          if (!this.renderedTagIds.has(tagId)) {
+            this.renderedTagIds.add(tagId);
+            tagsPanel.appendChild(node);
+          } else {
+            // Skip duplicate element
+            tempContainer.removeChild(node);
+            continue;
+          }
+        } else {
+          // Fallback: append if we cannot determine ID
+          tagsPanel.appendChild(node);
+        }
+      } else {
+        // Non-tag node (should not happen), append safely
+        tagsPanel.appendChild(node);
+      }
+    }
+    
+    // Update the current index
+    this.currentTagIndex = endIndex;
+    
+    // Configure the new tag elements
+    uiHelper.configureButtonStyles('#tags-content-global');
+  
+    // Preserve the scroll position
+    if (virtualScrollRatio !== null) {
+      // Calculate where the scroll position should be based on the virtual ratio
+      const afterHeight = tagsPanel.scrollHeight;
+      const scrollableHeight = afterHeight - viewportHeight;
+      const targetScrollTop = Math.round(virtualScrollRatio * scrollableHeight);
+      
+      // Set the new scroll position
+      tagsPanel.scrollTop = targetScrollTop;
+    } else {
+      // No virtual ratio provided, maintain absolute position
+      tagsPanel.scrollTop = originalScrollTop;
+    }
+
+    // Reapply any filtering
+    this.tagsController.tag_list_filter.reapplyCurrentFilter();
+    
+    this.isLoadingTags = false;
+  }
+
+  /**
+   * Updates the virtual height container size based on the number of visible tags
+   */
+  updateVirtualContainerSize() {
+    // Only proceed if virtualHeightContainer exists
+    if (!this.virtualHeightContainer) return;
+    
+    // Count visible tags
+    const tagsPanel = document.getElementById('tags-content-global');
+    const visibleTags = tagsPanel.querySelectorAll('.checkbox-tag:not(.hidden)').length;
+    
+    // Get total tags for comparison
+    const totalTags = this.fullTagList ? this.fullTagList.length : 0;
+    
+    if (visibleTags === 0 || totalTags === 0) return;
+    
+    // Calculate new height as a proportion of the original height
+    const ratio = visibleTags / totalTags;
+    const newHeight = Math.max(
+      this.averageTagHeight * visibleTags, 
+      ratio * (this.fullTagList.length * this.averageTagHeight)
+    );
+    
+    // Apply the new height to the virtual container
+    this.virtualHeightContainer.style.height = newHeight + 'em';
+    
+    // Update scrollbar if perfect-scrollbar is being used
+    if (this.tagsController.ps) {
+      setTimeout(() => {
+        this.tagsController.ps.update();
+      }, 50);
+    }
+  }
+
+  /**
+   * Show loading indicator for tag list
+   */
+  showTagListLoadingIndicator() {
+    const tagsContentGlobal = document.getElementById('tags-content-global');
+    let loadingIndicator = tagsContentGlobal.querySelector('loading-indicator');
+
+    if (!loadingIndicator) {
+      loadingIndicator = document.createElement('loading-indicator');
+      tagsContentGlobal.appendChild(loadingIndicator);
+    }
+
+    const loader = loadingIndicator.querySelector('.loader');
+    if (loader) {
+      loader.style.display = 'block';
+    }
+
+    loadingIndicator.style.display = 'flex';
+  }
+
+  /**
+   * Hide loading indicator for tag list
+   */
+  hideTagListLoadingIndicator() {
+    const tagsContentGlobal = document.getElementById('tags-content-global');
+    const loadingIndicator = tagsContentGlobal.querySelector('loading-indicator');
+
+    if (loadingIndicator) {
+      loadingIndicator.style.display = 'none';
+    }
+  }
+
+  /**
+   * Update tag count display in the UI
+   * 
+   * @param {boolean} isBook - Whether we're in book view
+   */
+  updateTagCountAfterRendering(isBook = false) {
+    // Calculate counts based on the full tag list and statistics
+    const globalTagCount = this.fullTagList ? this.fullTagList.length : 0;
+    let globalUsedTagCount = 0;
+    
+    if (this.fullTagStatistics) {
+      // Count tags that have at least one assignment
+      for (const tagId in this.fullTagStatistics) {
+        if (this.fullTagStatistics.hasOwnProperty(tagId)) {
+          const stats = this.fullTagStatistics[tagId];
+          if (isBook) {
+            // For book view: count tags with book assignments
+            if (stats.bookAssignmentCount > 0) {
+              globalUsedTagCount++;
+            }
+          } else {
+            // For global view: count tags with any assignments
+            if (stats.globalAssignmentCount > 0) {
+              globalUsedTagCount++;
+            }
+          }
+        }
+      }
+    }
+    
+    // Update the tag list stats display
+    const tagListStats = document.querySelector('#tags-content #tag-list-stats');
+    if (tagListStats) {
+      let tagListStatsContent = '';
+      
+      if (isBook) {
+        tagListStatsContent += `${globalUsedTagCount} ${i18n.t('tags.stats-used')} / `;
+      }
+      
+      tagListStatsContent += `${globalTagCount} ${i18n.t('tags.stats-total')}`;
+      tagListStats.textContent = tagListStatsContent;
+    }
+  }
+}
+
+module.exports = TagListRenderer;</code></pre>
+        </article>
+    </section>
+
+
+
+
+            </div>
+            
+        </div>
+        <div id="side-nav" class="side-nav">
+        </div>
+    </div>
+<script src="scripts/app.min.js"></script>
+<script>PR.prettyPrint();</script>
+<script src="scripts/linenumber.js"> </script>
+
+
+</body>
+</html>

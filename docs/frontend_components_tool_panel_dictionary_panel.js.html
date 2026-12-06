@@ -1,0 +1,833 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ezra Bible App Design Docs frontend/components/tool_panel/dictionary_panel.js</title>
+
+  <script src="https://cdn.jsdelivr.net/gh/google/code-prettify@master/loader/run_prettify.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="./build/entry.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <!--[if lt IE 9]>
+    <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+  <![endif]-->
+  <link href="https://fonts.googleapis.com/css?family=Roboto:100,400,700|Inconsolata,700" rel="stylesheet">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css" integrity="sha384-UHRtZLI+pbxtHCWp1t77Bi1L4ZtiqrqD80Kn4Z8NTSRyMA2Fd33n5dQ8lWUE00s/" crossorigin="anonymous">
+  <link type="text/css" rel="stylesheet" href="https://jmblog.github.io/color-themes-for-google-code-prettify/themes/tomorrow-night.min.css">
+  <link type="text/css" rel="stylesheet" href="styles/app.min.css">
+  <link type="text/css" rel="stylesheet" href="styles/iframe.css">
+  <link type="text/css" rel="stylesheet" href="style.css">
+  <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+  
+</head>
+
+
+
+<body class="layout small-header">
+    <div id="stickyNavbarOverlay"></div>
+    
+
+<div class="top-nav">
+    <div class="inner">
+        <a id="hamburger" role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </a>
+        <div class="logo">
+            
+             
+                <a href="index.html">
+                    <h1 class="navbar-item">Ezra Bible App Design Documentation</h1>
+                </a>
+            
+        </div>
+        <div class="menu">
+            
+            <div class="navigation">
+                <a
+                    href="index.html"
+                    class="link"
+                >
+                    Documentation
+                </a>
+                
+                 
+                    
+                        <a
+                            class="link user-link "
+                            href="https://github.com/ezra-bible-app/ezra-bible-app"
+                        >
+                            GitHub repo
+                        </a>
+                    
+                        <a
+                            class="link user-link "
+                            href="https://ezrabibleapp.net"
+                        >
+                            Project website
+                        </a>
+                    
+                
+                
+            </div>
+        </div>
+    </div>
+</div>
+    <div id="main">
+        <div
+            class="sidebar "
+            id="sidebarNav"
+        >
+            
+            <nav>
+                
+                    <h2><a href="index.html">Documentation</a></h2><div class="category"><h3>Classes</h3><ul><li><a href="AssistantCheckbox.html">AssistantCheckbox</a></li><li><a href="AssistantStepsAddModules.html">AssistantStepsAddModules</a></li><li><a href="AssistantStepsRemoveModules.html">AssistantStepsRemoveModules</a></li><li><a href="CloudModuleHelper.html">CloudModuleHelper</a></li><li><a href="CloudSyncDropboxAdapter.html">CloudSyncDropboxAdapter</a></li><li><a href="CloudSyncNextcloudAdapter.html">CloudSyncNextcloudAdapter</a></li><li><a href="CloudSyncProviderRegistry.html">CloudSyncProviderRegistry</a></li><li><a href="CloudSyncSettingsService.html">CloudSyncSettingsService</a></li><li><a href="CloudSyncStatusService.html">CloudSyncStatusService</a></li><li><a href="ConfigOption.html">ConfigOption</a></li><li><a href="CordovaPlatform.html">CordovaPlatform</a></li><li><a href="CustomModuleRepoController.html">CustomModuleRepoController</a></li><li><a href="CustomRepositoryHelper.html">CustomRepositoryHelper</a></li><li><a href="DbHelper.html">DbHelper</a></li><li><a href="DropboxSync.html">DropboxSync</a></li><li><a href="ElectronPlatform.html">ElectronPlatform</a></li><li><a href="HierarchicalObjectCache.html">HierarchicalObjectCache</a></li><li><a href="I18nIpcBackend.html">I18nIpcBackend</a></li><li><a href="IPC.html">IPC</a></li><li><a href="InfoPopup.html">InfoPopup</a></li><li><a href="IpcDb.html">IpcDb</a></li><li><a href="IpcDbHandler.html">IpcDbHandler</a></li><li><a href="IpcGeneral.html">IpcGeneral</a></li><li><a href="IpcGeneralHandler.html">IpcGeneralHandler</a></li><li><a href="IpcI18n.html">IpcI18n</a></li><li><a href="IpcI18nHandler.html">IpcI18nHandler</a></li><li><a href="IpcMain.html">IpcMain</a></li><li><a href="IpcNsi.html">IpcNsi</a></li><li><a href="IpcNsiHandler.html">IpcNsiHandler</a></li><li><a href="IpcRenderer.html">IpcRenderer</a></li><li><a href="IpcSettings.html">IpcSettings</a></li><li><a href="IpcSettingsHandler.html">IpcSettingsHandler</a></li><li><a href="ItemListManager.html">ItemListManager</a></li><li><a href="LoadingIndicator.html">LoadingIndicator</a></li><li><a href="LocaleSwitch.html">LocaleSwitch</a></li><li><a href="NewReleaseChecker.html">NewReleaseChecker</a></li><li><a href="NextcloudSync.html">NextcloudSync</a></li><li><a href="OpenScripturesHebrewMorphologyParser.html">OpenScripturesHebrewMorphologyParser</a></li><li><a href="PackardGreekMorphologyParser.html">PackardGreekMorphologyParser</a></li><li><a href="PanelButtons.html">PanelButtons</a></li><li><a href="ReferenceBoxHelper.html">ReferenceBoxHelper</a></li><li><a href="RemoteFileSync.html">RemoteFileSync</a></li><li><a href="RobinsonGreekMorphologyParser.html">RobinsonGreekMorphologyParser</a></li><li><a href="SelectOption.html">SelectOption</a></li><li><a href="SingleWordHighlighter.html">SingleWordHighlighter</a></li><li><a href="StartupProfiling.html">StartupProfiling</a></li><li><a href="StepInstall.html">StepInstall</a></li><li><a href="StepRemove.html">StepRemove</a></li><li><a href="StrongsIndexHelper.html">StrongsIndexHelper</a></li><li><a href="Tab.html">Tab</a></li><li><a href="TagDistributionMatrix.html">TagDistributionMatrix</a></li><li><a href="TagGroupAssignmentList.html">TagGroupAssignmentList</a></li><li><a href="TagGroupList.html">TagGroupList</a></li><li><a href="TagGroupManager.html">TagGroupManager</a></li><li><a href="TagList.html">TagList</a></li><li><a href="TagListMenu.html">TagListMenu</a></li><li><a href="TagManager.html">TagManager</a></li><li><a href="TagStatistics.html">TagStatistics</a></li><li><a href="TagStore.html">TagStore</a></li><li><a href="TextField.html">TextField</a></li><li><a href="UiHelper.html">UiHelper</a></li><li><a href="UnlockDialog.html">UnlockDialog</a></li><li><a href="UpdateRepositories.html">UpdateRepositories</a></li><li><a href="VerseBox.html">VerseBox</a></li><li><a href="VerseBoxHelper.html">VerseBoxHelper</a></li><li><a href="VerseContextController.html">VerseContextController</a></li><li><a href="VerseContextMenu.html">VerseContextMenu</a></li><li><a href="VerseReferenceHelper.html">VerseReferenceHelper</a></li><li><a href="VerseSearch.html">VerseSearch</a></li><li><a href="VinesHelper.html">VinesHelper</a></li><li><a href="module-FuzzySearch-FuzzySearch.html">FuzzySearch</a></li><li><a href="module-ModuleAssistant-ModuleAssistant.html">ModuleAssistant</a></li><li><a href="module-StepLanguages-StepLanguages.html">StepLanguages</a></li><li><a href="module-StepModulesRemove-StepModulesRemove.html">StepModulesRemove</a></li><li><a href="module-StepModules-StepModules.html">StepModules</a></li><li><a href="module-StepRepositories-StepRepositories.html">StepRepositories</a></li></ul><h3>Global</h3><ul><li><a href="global.html#REPOSITORY_NAMES">REPOSITORY_NAMES</a></li><li><a href="global.html#SWORD_MODULE_TYPE">SWORD_MODULE_TYPE</a></li><li><a href="global.html#createCloudStorageProvider">createCloudStorageProvider</a></li><li><a href="global.html#createSyncProvider">createSyncProvider</a></li><li><a href="global.html#crypto">crypto</a></li><li><a href="global.html#getActiveCloudSyncProvider">getActiveCloudSyncProvider</a></li><li><a href="global.html#getCachedItem">getCachedItem</a></li><li><a href="global.html#getLanguageCode">getLanguageCode</a></li><li><a href="global.html#getModuleKey">getModuleKey</a></li><li><a href="global.html#hasCloudStorageCredentials">hasCloudStorageCredentials</a></li><li><a href="global.html#listCheckboxSection">listCheckboxSection</a></li><li><a href="global.html#saveSyncState">saveSyncState</a></li><li><a href="global.html#subscribe">subscribe</a></li></ul></div><div class="category"><h2>Component</h2><h3>Modules</h3><ul><li><a href="module-FuzzySearch.html">FuzzySearch</a></li><li><a href="module-ModuleAssistant.html">ModuleAssistant</a></li><li><a href="module-StepLanguages.html">StepLanguages</a></li><li><a href="module-StepModules.html">StepModules</a></li><li><a href="module-StepModulesRemove.html">StepModulesRemove</a></li><li><a href="module-StepRepositories.html">StepRepositories</a></li></ul><h3>Classes</h3><ul><li><a href="AssignLastTagButton.html">AssignLastTagButton</a></li><li><a href="BookSelectionMenu.html">BookSelectionMenu</a></li><li><a href="CommentaryPanel.html">CommentaryPanel</a></li><li><a href="DictionaryPanel.html">DictionaryPanel</a></li><li><a href="DocxExport.html">DocxExport</a></li><li><a href="EmojiButtonTrigger.html">EmojiButtonTrigger</a></li><li><a href="ExactPhraseHighlighter.html">ExactPhraseHighlighter</a></li><li><a href="NavigationPane.html">NavigationPane</a></li><li><a href="NoteFilesPanel.html">NoteFilesPanel</a></li><li><a href="OptionsMenu.html">OptionsMenu</a></li><li><a href="StrongsOccurrencesHelper.html">StrongsOccurrencesHelper</a></li><li><a href="SwordNotes.html">SwordNotes</a></li><li><a href="TabSearch.html">TabSearch</a></li><li><a href="TagAssignmentPanel.html">TagAssignmentPanel</a></li><li><a href="TagDialogManager.html">TagDialogManager</a></li><li><a href="TagListFilter.html">TagListFilter</a></li><li><a href="TagListRenderer.html">TagListRenderer</a></li><li><a href="TagOperationsManager.html">TagOperationsManager</a></li><li><a href="TagSelectionMenu.html">TagSelectionMenu</a></li><li><a href="TextSizeSettings.html">TextSizeSettings</a></li><li><a href="TranslationComparison.html">TranslationComparison</a></li><li><a href="VerseListPopup.html">VerseListPopup</a></li><li><a href="VerseSelection.html">VerseSelection</a></li><li><a href="VerseStatisticsChart.html">VerseStatisticsChart</a></li><li><a href="VinesHelper.html">VinesHelper</a></li><li><a href="WordStudyPanel.html">WordStudyPanel</a></li></ul></div><div class="category"><h2>Controller</h2><h3>Modules</h3><ul><li><a href="module-clipboardController.html">clipboardController</a></li><li><a href="module-cloudSyncController.html">cloudSyncController</a></li><li><a href="module-cloudZipInstallController.html">cloudZipInstallController</a></li><li><a href="module-customRepoController.html">customRepoController</a></li><li><a href="module-eventController.html">eventController</a></li><li><a href="module-fullscreenController.html">fullscreenController</a></li><li><a href="module-i18nController.html">i18nController</a></li><li><a href="module-moduleUpdateController.html">moduleUpdateController</a></li><li><a href="module-referenceVerseController.html">referenceVerseController</a></li><li><a href="module-verseListController.html">verseListController</a></li></ul><h3>Classes</h3><ul><li><a href="AppController.html">AppController</a></li><li><a href="MobileTabController.html">MobileTabController</a></li><li><a href="ModuleSearchController.html">ModuleSearchController</a></li><li><a href="NotesController.html">NotesController</a></li><li><a href="TabController.html">TabController</a></li><li><a href="TextController.html">TextController</a></li><li><a href="ThemeController.html">ThemeController</a></li><li><a href="TranslationController.html">TranslationController</a></li><li><a href="WordStudyController.html">WordStudyController</a></li></ul><h3>Global</h3><ul><li><a href="global.html#generateDocument">generateDocument</a></li><li><a href="global.html#saveWordDocument">saveWordDocument</a></li></ul></div><div class="category"><h2>Helper</h2><h3>Modules</h3><ul><li><a href="module-cloudSyncConfigHelper.html">cloudSyncConfigHelper</a></li><li><a href="module-rtf_helper.html">rtf_helper</a></li><li><a href="module-sword_module_helper.html">sword_module_helper</a></li><li><a href="module-sword_url_helper.html">sword_url_helper</a></li><li><a href="module-verse_list_title_helper.html">verse_list_title_helper</a></li></ul></div><div class="category"><h2>Model</h2><h3><a href="global.html">Global</a></h3></div><div class="category"><h2>Startup</h2><h3>Modules</h3><ul><li><a href="module-ezra_init.html">ezra_init</a></li><li><a href="module-platform_init.html">platform_init</a></li></ul><h3>Classes</h3><ul><li><a href="Startup.html">Startup</a></li></ul></div><div class="category"><h2>Utility</h2><h3>Modules</h3><ul><li><a href="module-cloudSyncProvider.html">cloudSyncProvider</a></li><li><a href="module-emojiHelper.html">emojiHelper</a></li><li><a href="module-ezraHelper.html">ezraHelper</a></li><li><a href="module-fsHelper.html">fsHelper</a></li><li><a href="module-i18NHelper.html">i18NHelper</a></li><li><a href="module-languageMapper.html">languageMapper</a></li></ul></div>
+                
+            </nav>
+        </div>
+        <div class="core" id="main-content-wrapper">
+            <div class="content">
+                <header class="page-title">
+                    <p>Source</p>
+                    <h1>frontend/components/tool_panel/dictionary_panel.js</h1>
+                </header>
+                
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/* This file is part of Ezra Bible App.
+
+   Copyright (C) 2019 - 2026 Ezra Bible App Development Team &lt;contact@ezrabibleapp.net>
+
+   Ezra Bible App is free software: you can redistribute it and/or modify
+   it under the terms of the GNU General Public License as published by
+   the Free Software Foundation, either version 2 of the License, or
+   (at your option) any later version.
+
+   Ezra Bible App is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+   GNU General Public License for more details.
+
+   You should have received a copy of the GNU General Public License
+   along with Ezra Bible App. See the file LICENSE.
+   If not, see &lt;http://www.gnu.org/licenses/>. */
+
+const eventController = require('../../controllers/event_controller.js');
+const swordModuleHelper = require('../../helpers/sword_module_helper.js');
+const ReferenceBoxHelper = require('./reference_box_helper.js');
+const swordUrlHelper = require('../../helpers/sword_url_helper.js');
+
+/**
+ * The DictionaryPanel component implements a tool panel that shows dictionary entries from generic dictionaries.
+ * It supports the handling of dictionary references and scripture references.
+ * 
+ * @category Component
+ */
+class DictionaryPanel {
+  constructor() {
+    this._initDone = false;
+    this._currentKey = null;
+    this._filterTimeout = null;
+
+    eventController.subscribe('on-dictionary-panel-switched', (isOpen) => {
+      if (isOpen &amp;&amp; !this._initDone) {
+        this.init();
+      }
+
+      if (isOpen) {
+        setTimeout(() => {
+          this.getKeyContainer().style.display = 'block';
+        }, 50);
+      } else {
+        this.getKeyContainer().style.display = 'none';
+      }
+    });
+
+    
+    eventController.subscribeMultiple(['on-dictionary-added', 'on-dictionary-removed'], (moduleCode) => {
+      this.refreshDictionaries();
+    });
+
+    this._referenceBoxHelper = new ReferenceBoxHelper(this.getPanel(), this.getReferenceBox());
+
+    document.getElementById('dictionary-panel-info-button').addEventListener('click', () => {
+      const selectedModuleCode = this.getSelectElement().value;
+      app_controller.info_popup.showAppInfo(selectedModuleCode);
+    });
+
+    const filterInput = document.getElementById('dictionary-panel-filter');
+    filterInput.setAttribute('placeholder', i18n.t('dictionary-panel.filter-placeholder'));
+
+    filterInput.addEventListener('keyup', (event) => {
+      clearTimeout(this._filterTimeout);
+      this._filterTimeout = setTimeout(() => {
+        this.filterKeys(event.target.value);
+      }, 300);
+    });
+  }
+
+  isPanelActive() {
+    let panelButtons = document.getElementById('panel-buttons');
+    return panelButtons.activePanel == 'dictionary-panel';
+  }
+
+  getSelectElement() {
+    return document.getElementById('dictionary-panel-select');
+  }
+
+  getPanel() {
+    return document.getElementById('dictionary-panel');
+  }
+
+  getKeyContainer() {
+    return document.getElementById('dictionary-panel-keys');
+  }
+
+  getContentContainer() {
+    return document.getElementById('dictionary-panel-content');
+  }
+
+  getReferenceBox() {
+    return document.getElementById('dictionary-panel-reference-box');
+  }
+
+  async init() {
+    await this.refreshDictionaries();
+    this._initDone = true;
+  }
+
+  async refreshDictionaries() {
+    let modules = await this.getDictModules();
+    let helpContainer = document.getElementById('dictionary-panel-help-no-dicts');
+    let navigation = document.getElementById('dictionary-panel-navigation');
+    let selectEl = this.getSelectElement();
+    let selectMenu = document.getElementById('dictionary-panel-select-button');
+
+    if (modules.length == 0) {
+      navigation.classList.add('hidden');
+      helpContainer.classList.remove('hidden');
+      selectEl.classList.add('hidden');
+      this.getKeyContainer().innerHTML = '';
+
+      if (selectMenu != null) {
+        selectMenu.classList.add('hidden');
+      }
+
+      return;
+    }
+
+    // Show the navigation container
+    navigation.classList.remove('hidden');
+
+    // Hide the help container and clear the select element
+    helpContainer.classList.add('hidden');
+    selectEl.innerHTML = "";
+
+    // Populate the select element with dictionary modules
+    for (let i = 0; i &lt; modules.length; i++) {
+      let module = modules[i];
+      let option = document.createElement('option');
+
+      if (platformHelper.isMobile()) {
+        option.innerText = module.name;
+      } else {
+        option.innerText = module.description;
+      }
+
+      option.value = module.name;
+
+      // Select the first option by default
+      if (i == 0) {
+        option.selected = "selected";
+      }
+
+      selectEl.append(option);
+    }
+
+    // Show the select element
+    selectEl.classList.remove('hidden');
+
+    // Show the select menu if it exists
+    if (selectMenu != null) {
+      selectMenu.classList.remove('hidden');
+    }
+
+    // Retrieve the saved dictionary from settings
+    let savedDictionary = await ipcSettings.get('selectedDictionary', null);
+
+    // If a saved dictionary exists and is in the modules list, select it
+    if (savedDictionary &amp;&amp; modules.some(module => module.name === savedDictionary)) {
+      selectEl.value = savedDictionary;
+      await this.handleDictionaryChange(savedDictionary);
+    } else {
+      // Otherwise, select the first module by default
+      await this.handleDictionaryChange(modules[0].name);
+    }
+
+    // Initialize the jQuery selectmenu widget
+    $(selectEl).selectmenu({
+      width: platformHelper.isMobile() ? 110 : 200,
+      change: () => {
+        let selectedModuleCode = selectEl.value;
+        this.handleDictionaryChange(selectedModuleCode);
+      }
+    });
+  }
+
+  async handleDictionaryChange(selectedModule) {
+    this._currentDict = selectedModule;
+    this._currentKeyList = null; // Clear old keys to prevent stale data in _waitForKeyListLoaded
+    await ipcSettings.set('selectedDictionary', selectedModule); // Save the selected dictionary
+
+    this.closeDictEntry();
+
+    const filterInput = document.getElementById('dictionary-panel-filter');
+    filterInput.value = ''; // Clear the filter text
+
+    this.getKeyContainer().innerHTML = `
+    &lt;div class='loader' style='margin-left: 40%; margin-top: 2.5em;'>
+      &lt;div class='bounce1'>&lt;/div>
+      &lt;div class='bounce2'>&lt;/div>
+      &lt;div class='bounce3'>&lt;/div>
+    &lt;/div>
+    `;
+
+    let keys = await ipcNsi.getDictModuleKeys(selectedModule);
+    this._currentKeyList = keys;
+
+    let htmlList = "&lt;ul id='dictionary-section-list' class='panel-content'>";
+
+    if (keys.length > 0) {
+      let firstCharacter = keys[0][0];
+      let lastItemCharacter = "";
+
+      // Create HTML list of dictionary keys grouped by their first character
+      for (let i = 0; i &lt; keys.length; i++) {
+        let key = keys[i];
+        firstCharacter = key[0];
+
+        if (firstCharacter != lastItemCharacter) {
+          if (i > 0) {
+            htmlList += '&lt;/ul>&lt;/li>';
+          }
+
+          htmlList += `&lt;li id='dict-letter-${firstCharacter.toLowerCase()}'>`;
+          htmlList += `&lt;div class='dictionary-section-marker'>`;
+          htmlList += '&lt;i class="fa-solid fa-circle-chevron-right dictionary-accordion-button">&lt;/i>';
+          htmlList += firstCharacter;
+          htmlList += '&lt;/div>'
+          htmlList += `&lt;ul class='alphabetical-section hidden'>`
+        }
+
+        let currentItem = `&lt;li class='dict-key'>${key}&lt;/li>`;
+        htmlList += currentItem;
+
+        lastItemCharacter = firstCharacter;
+      }
+
+      htmlList += "&lt;/ul>&lt;/li>&lt;/ul>";
+    } else {
+
+      htmlList += "&lt;/ul>";
+    }
+
+    this.getKeyContainer().innerHTML = htmlList;
+    this.getKeyContainer().scrollTop = 0;
+
+    let allMarkers = this.getKeyContainer().querySelectorAll('.dictionary-section-marker');
+    let allSections = this.getKeyContainer().querySelectorAll('.alphabetical-section');
+
+    // Add click event listeners to all section markers
+    allMarkers.forEach((marker) => {
+      marker.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        let liElement = event.target.closest('li');
+        this.handleSectionMarkerClick(liElement, allSections);
+      });
+    });
+  }
+
+  updateSectionButton(section) {
+    let button = section.parentNode.querySelector('.dictionary-accordion-button');
+
+    if (section.classList.contains('hidden')) {
+      button.classList.remove('fa-circle-chevron-down');
+      button.classList.add('fa-circle-chevron-right');
+    } else {
+      button.classList.remove('fa-circle-chevron-right');
+      button.classList.add('fa-circle-chevron-down');
+    }
+  }
+
+  handleSectionMarkerClick(liElement, allSections) {
+    this._currentSectionId = liElement.getAttribute('id');
+    let section = liElement.querySelector('.alphabetical-section');
+
+    if (section.classList.contains('hidden')) {
+      allSections.forEach((section) => {
+        section.classList.add('hidden');
+        this.updateSectionButton(section);
+      });
+
+      section.classList.remove('hidden');
+      this.updateSectionButton(section);
+
+      const allDictKeys = this.getKeyContainer().querySelectorAll('.dict-key');
+      allDictKeys.forEach((key) => {
+        key.style.display = '';
+      });
+
+      const filterInput = document.getElementById('dictionary-panel-filter');
+      filterInput.value = '';
+
+      this.updateSectionEventHandlers(section);
+    } else {
+      section.classList.add('hidden');
+      this.updateSectionButton(section);
+    }
+
+    liElement.scrollIntoViewIfNeeded();
+  }
+
+  updateSectionEventHandlers(section) {
+    let allKeys = section.querySelectorAll('.dict-key');
+    // Add click event listeners to all dictionary keys in the section
+    allKeys.forEach((key) => {
+      const EVENT_CLASS = 'event-init-done';
+
+      if (!key.classList.contains(EVENT_CLASS)) {
+        key.classList.add(EVENT_CLASS);
+        key.addEventListener('click', (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          this.handleKeyClick(event.target);
+        });
+      }
+    });
+  }
+
+  async handleKeyClick(key, scrollIntoView=false) {
+    const currentDictionary = this.getSelectElement().value;
+    const keyValue = key.innerText.trim();
+
+    let dictHeader = `&lt;div id='dict-entry-header'>${keyValue}&lt;/div>`;
+    let closeIcon = `&lt;div class='close-icon icon'>&lt;i class='fa-solid fa-rectangle-xmark'>&lt;/i>&lt;/div>&lt;br id='dict-entry-header-separator' />`;
+    let dictContent = await ipcNsi.getRawModuleEntry(currentDictionary, keyValue, true);
+
+    if (dictContent == null) {
+      return;
+    }
+
+    dictContent = dictContent.replaceAll('&lt;lb', '&lt;p');
+    dictContent = dictContent.replaceAll('lb>', 'p>');
+    dictContent = dictContent.replaceAll('&lt;list>', '&lt;ul>');
+    dictContent = dictContent.replaceAll('&lt;/list>', '&lt;/ul>');
+    dictContent = dictContent.replaceAll('&lt;item>', '&lt;li>');
+    dictContent = dictContent.replaceAll('&lt;/item>', '&lt;/li>');
+
+    this.getPanel().classList.add('dict-entry-shown');
+    this.getContentContainer().setAttribute('module-context', this._currentDict + ' – ' + keyValue);
+    this.getContentContainer().innerHTML = dictHeader + closeIcon + `&lt;div class='dict-entry panel-content'>${dictContent}&lt;/div>`;
+    this.getContentContainer().scrollTop = 0;
+    this._referenceBoxHelper.hideReferenceBox();
+
+    this.initReferences();
+
+    this.getContentContainer().querySelector('.close-icon').addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+
+      this.closeDictEntry();
+    });
+
+    if (this._currentKey != null) {
+      this._currentKey.classList.remove('selected');
+    }
+
+    this._currentKey = key;
+    key.classList.add('selected');
+
+    if (scrollIntoView) {
+      // Defer scrolling so it works even when the panel is not yet visible
+      // (e.g., when triggered programmatically via sword:// link before panel switch).
+      setTimeout(() => {
+        key.scrollIntoView({ block: 'center', behavior: 'instant' });
+      }, 200);
+    }
+  }
+
+  initReferences() {
+    let referenceElements = this.getContentContainer().querySelectorAll('ref');
+    // Add click event listeners to all ref elements
+    // ref elements can either be scripture references or references to other dictionary entries
+    referenceElements.forEach((reference) => {
+      reference.addEventListener('click', (event) => {
+
+        let target = event.target.getAttribute('target');
+
+        if (target != null &amp;&amp; target.indexOf(':') != -1) {
+          // Handle dictionary reference (e.g. &lt;ref target="Nave:PRAISE">PRAISE&lt;/ref>)
+
+          target = target.split(':')[1];
+          this.openKeyFromTextReference(this._currentDict, target);
+
+        } else {
+          // Handle scripture reference
+          this._referenceBoxHelper.handleReferenceClick(event, false);
+        }
+      });
+    });
+
+    let scripRefElements = this.getContentContainer().querySelectorAll('scripref');
+    // Add click event listeners to all scripture reference elements
+    scripRefElements.forEach((scripRef) => {
+      scripRef.addEventListener('click', (event) => {
+        this._referenceBoxHelper.handleReferenceClick(event, false);
+      });
+    });
+
+    // Regular hyper links are used in various dictionaries to reference other entries or modules.
+    // These can be sword:// URLs like: &lt;a href="sword://Vines/CLOTHING">CLOTHING&lt;/a>
+    // Or links to Strongs like: &lt;a href="sword://StrongsRealGreek/04652">4652&lt;/a>
+    // Or links to maps like: &lt;a href="sword://NETmap/Map08">Map08&lt;/a>
+    swordUrlHelper.initSwordUrlLinks(this.getContentContainer(), this._referenceBoxHelper);
+
+    // &lt;term> references are used in the Thompson Chain Topics dictionary.
+    let termElements = this.getContentContainer().querySelectorAll('term');
+    // Add click event listeners to all term elements
+    termElements.forEach((term) => {
+      term.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        let key = event.target.innerText;
+        this.openKeyFromTextReference(this._currentDict, key);
+      });
+    });
+
+    // &lt;sync> references are used in the American Tract Society Bible Dictionary
+    let syncElements = this.getContentContainer().querySelectorAll('sync');
+    // Add click event listeners to all sync elements
+    syncElements.forEach((sync) => {
+      sync.addEventListener('click', (event) => {
+        let key = event.target.innerText;
+        this.openKeyFromTextReference(this._currentDict, key);
+      });
+    });
+  }
+
+  /**
+   * Open a specific entry from a dictionary module.
+   * If the module differs from the currently selected dictionary,
+   * it switches the dropdown to that module first.
+   * @param {string} moduleCode - The dictionary module code (e.g., 'NETmap', 'Vines')
+   * @param {string} key - The entry key to open
+   */
+  async openModuleEntry(moduleCode, key) {
+    if (moduleCode == null || key == null || key == '') {
+      return;
+    }
+
+    // Ensure the panel is initialized (dropdown populated) before proceeding.
+    // This handles the case where the user clicks a sword:// link before
+    // ever opening the Dictionary Panel manually.
+    if (!this._initDone) {
+      await this.init();
+    }
+
+    // If the target module is not the currently selected dictionary, switch to it
+    if (moduleCode != this._currentDict) {
+      let allDictModules = await ipcNsi.getAllLocalModules('DICT');
+      let targetModule = allDictModules.find(m => m.name == moduleCode);
+
+      if (targetModule == null) {
+        return;
+      }
+
+      // If the module is not in the filtered list (e.g., a Strongs module), we cannot open it here.
+      // Strongs modules are handled by the Word Study Panel.
+      let hasStrongs = targetModule.hasHebrewStrongsKeys || targetModule.hasGreekStrongsKeys;
+      if (hasStrongs) {
+        return;
+      }
+
+      // Add module to select dropdown if not already present
+      let selectEl = this.getSelectElement();
+      let optionExists = false;
+
+      for (let i = 0; i &lt; selectEl.options.length; i++) {
+        if (selectEl.options[i].value == moduleCode) {
+          optionExists = true;
+          break;
+        }
+      }
+
+      if (!optionExists) {
+        // Module is installed but not yet in the dropdown (shouldn't normally happen, but handle gracefully)
+        return;
+      }
+
+      selectEl.value = moduleCode;
+      $(selectEl).selectmenu('refresh');
+      await this.handleDictionaryChange(moduleCode);
+    }
+
+    // Wait for the key list to be loaded after handleDictionaryChange
+    await this._waitForKeyListLoaded();
+
+    let entryOpened = this.openKeyFromTextReference(moduleCode, key);
+
+    // Fallback: if the standard key matching did not find the entry,
+    // try a direct DOM-based lookup with case-insensitive matching.
+    if (!entryOpened) {
+      let dictKeyElement = this._findKeyElementFuzzy(key);
+
+      if (dictKeyElement != null) {
+        const allSections = this.getKeyContainer().querySelectorAll('.alphabetical-section');
+        let letterSectionLi = dictKeyElement.parentNode.parentNode;
+        let sectionId = this.getSectionIdFromDictKeyElement(dictKeyElement);
+
+        if (sectionId != this._currentSectionId) {
+          this.handleSectionMarkerClick(letterSectionLi, allSections);
+        }
+
+        await this.handleKeyClick(dictKeyElement, true);
+      }
+    }
+  }
+
+  /**
+   * Wait until the current key list has been loaded after a dictionary change.
+   * handleDictionaryChange loads keys asynchronously with a 500ms setTimeout.
+   * @returns {Promise} Resolves when key list is available
+   */
+  _waitForKeyListLoaded() {
+    return new Promise((resolve) => {
+      if (this._currentKeyList &amp;&amp; this._currentKeyList.length > 0) {
+        resolve();
+        return;
+      }
+
+      let attempts = 0;
+      let interval = setInterval(() => {
+        attempts++;
+        if ((this._currentKeyList &amp;&amp; this._currentKeyList.length > 0) || attempts > 20) {
+          clearInterval(interval);
+          resolve();
+        }
+      }, 200);
+    });
+  }
+
+  /**
+   * Find a dictionary key DOM element using case-insensitive and partial matching.
+   * Used as a fallback when the standard key matching in openKeyFromTextReference fails.
+   * @param {string} key - The key to search for
+   * @returns {HTMLElement|null} The matching DOM element, or null if not found
+   */
+  _findKeyElementFuzzy(key) {
+    if (key == null || key == '') {
+      return null;
+    }
+
+    let allDictKeys = this.getKeyContainer().querySelectorAll('.dict-key');
+    let lowerKey = key.toLowerCase();
+
+    // Try exact match first
+    for (let i = 0; i &lt; allDictKeys.length; i++) {
+      if (allDictKeys[i].innerText.trim() == key) {
+        return allDictKeys[i];
+      }
+    }
+
+    // Try case-insensitive exact match
+    for (let i = 0; i &lt; allDictKeys.length; i++) {
+      if (allDictKeys[i].innerText.trim().toLowerCase() == lowerKey) {
+        return allDictKeys[i];
+      }
+    }
+
+    // Try case-insensitive starts-with match
+    for (let i = 0; i &lt; allDictKeys.length; i++) {
+      if (allDictKeys[i].innerText.trim().toLowerCase().startsWith(lowerKey)) {
+        return allDictKeys[i];
+      }
+    }
+
+    return null;
+  }
+
+  openKeyFromTextReference(module, key) {
+    if (module == this._currentDict &amp;&amp; key != null &amp;&amp; key != "") {
+      const allSections = this.getKeyContainer().querySelectorAll('.alphabetical-section');
+
+      // Go through the dict key elements to see if it includes the key we're looking for.
+      // Then open the key and if needed the corresponding section.
+      for (let i = 0; i &lt; this._currentKeyList.length; i++) {
+        let keyValue = this._currentKeyList[i];
+        let currentKeys = null;
+
+        if (keyValue.indexOf(', ') != -1) {
+          currentKeys = keyValue.split(', ');
+        } else if (keyValue.indexOf('-') != -1) {
+          currentKeys = keyValue.split('-');
+        } else if (keyValue.indexOf(' OR ') != -1) {
+          currentKeys = keyValue.split(' OR ');
+        } else {
+          currentKeys = [ keyValue ];
+        }
+
+        // At this point the keys may still contain a portion in parenthesis after the key.
+        // e.g. DESERT (NOUN AND ADJECTIVE).
+        // However, the references typically only contain the first portion like "see DESERT".
+        // Therefore we need to clean up the entry and remove the second part
+        let cleanedKeys = [];
+        currentKeys.forEach((rawKey) => {
+          if (rawKey.indexOf(' (') != -1) {
+            let cleanedKey = rawKey.split(' ')[0];
+            cleanedKeys.push(cleanedKey);
+          } else {
+            cleanedKeys.push(rawKey);
+          }
+        });
+
+        if (keyValue == key || keyValue.startsWith(key) || cleanedKeys.includes(key)) {
+          let dictKeyElement = this.getDictKeyElementFromKeyString(keyValue);
+
+          if (dictKeyElement == null) {
+            continue;
+          }
+
+          let sectionId = this.getSectionIdFromDictKeyElement(dictKeyElement);
+          let letterSectionLi = dictKeyElement.parentNode.parentNode;
+
+          if (sectionId != this._currentSectionId) {
+            this.handleSectionMarkerClick(letterSectionLi, allSections);
+          }
+
+          this.handleKeyClick(dictKeyElement, true);
+          return true;
+        }
+      }
+    }
+
+    return false;
+  }
+
+  getDictKeyElementFromKeyString(keyString) {
+    const allDictKeys = this.getKeyContainer().querySelectorAll('.dict-key');
+
+    // Find the dictionary key element that matches the given key string
+    for (let i = 0; i &lt; allDictKeys.length; i++) {
+      let currentDictKey = allDictKeys[i];
+      let currentKeyText = allDictKeys[i].innerText;
+
+      if (currentKeyText == keyString) {
+        return currentDictKey;
+      }
+    }
+  }
+
+  getSectionIdFromDictKeyElement(dictKeyElement) {
+    let sectionId = '';
+
+    if (dictKeyElement != null) {
+      const dictLetterLi = dictKeyElement.parentNode.parentNode;
+      sectionId = dictLetterLi.getAttribute('id');
+    }
+
+    return sectionId;
+  }
+
+  closeDictEntry() {
+    if (this._currentKey != null) {
+      this._currentKey.classList.remove('selected');
+      this.getPanel().classList.remove('dict-entry-shown');
+      this.getContentContainer().innerHTML = '';
+    }
+
+    this._currentKey = null;
+  }
+
+  async getDictModules() {
+    let modules = await ipcNsi.getAllLocalModules('DICT');
+    modules.sort(swordModuleHelper.sortModules);
+
+    let filteredModules = [];
+    // Filter out modules that have Strongs keys
+    modules.forEach((module) => {
+      const hasStrongs = module.hasHebrewStrongsKeys || module.hasGreekStrongsKeys;
+
+      if (!hasStrongs) {
+        filteredModules.push(module);
+      }
+    });
+
+    return filteredModules;
+  }
+
+  filterKeys(filterText) {
+    const allDictKeys = this.getKeyContainer().querySelectorAll('.dict-key');
+    const allSections = this.getKeyContainer().querySelectorAll('.alphabetical-section');
+
+    // Filter dictionary keys based on the filter text
+    allDictKeys.forEach((key) => {
+      const section = key.closest('.alphabetical-section');
+
+      if (key.innerText.toLowerCase().includes(filterText.toLowerCase())) {
+        key.style.display = '';
+        section.classList.remove('hidden');
+        this.updateSectionButton(section);
+      } else {
+        key.style.display = 'none';
+      }
+    });
+
+    // Hide sections that have no visible keys
+    allSections.forEach((section) => {
+      const visibleKeys = section.querySelectorAll('.dict-key:not([style*="display: none"])');
+
+      if (visibleKeys.length === 0 || filterText === '') {
+        section.classList.add('hidden');
+      } else {
+        section.classList.remove('hidden');
+        this.updateSectionButton(section);
+        this.updateSectionEventHandlers(section);
+      }
+    });
+  }
+}
+
+module.exports = DictionaryPanel;
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+            </div>
+            
+        </div>
+        <div id="side-nav" class="side-nav">
+        </div>
+    </div>
+<script src="scripts/app.min.js"></script>
+<script>PR.prettyPrint();</script>
+<script src="scripts/linenumber.js"> </script>
+
+
+</body>
+</html>

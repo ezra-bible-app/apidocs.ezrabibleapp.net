@@ -1,0 +1,428 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ezra Bible App Design Docs frontend/components/tool_panel/panel_buttons.js</title>
+
+  <script src="https://cdn.jsdelivr.net/gh/google/code-prettify@master/loader/run_prettify.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="./build/entry.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <!--[if lt IE 9]>
+    <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+  <![endif]-->
+  <link href="https://fonts.googleapis.com/css?family=Roboto:100,400,700|Inconsolata,700" rel="stylesheet">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css" integrity="sha384-UHRtZLI+pbxtHCWp1t77Bi1L4ZtiqrqD80Kn4Z8NTSRyMA2Fd33n5dQ8lWUE00s/" crossorigin="anonymous">
+  <link type="text/css" rel="stylesheet" href="https://jmblog.github.io/color-themes-for-google-code-prettify/themes/tomorrow-night.min.css">
+  <link type="text/css" rel="stylesheet" href="styles/app.min.css">
+  <link type="text/css" rel="stylesheet" href="styles/iframe.css">
+  <link type="text/css" rel="stylesheet" href="style.css">
+  <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+  
+</head>
+
+
+
+<body class="layout small-header">
+    <div id="stickyNavbarOverlay"></div>
+    
+
+<div class="top-nav">
+    <div class="inner">
+        <a id="hamburger" role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </a>
+        <div class="logo">
+            
+             
+                <a href="index.html">
+                    <h1 class="navbar-item">Ezra Bible App Design Documentation</h1>
+                </a>
+            
+        </div>
+        <div class="menu">
+            
+            <div class="navigation">
+                <a
+                    href="index.html"
+                    class="link"
+                >
+                    Documentation
+                </a>
+                
+                 
+                    
+                        <a
+                            class="link user-link "
+                            href="https://github.com/ezra-bible-app/ezra-bible-app"
+                        >
+                            GitHub repo
+                        </a>
+                    
+                        <a
+                            class="link user-link "
+                            href="https://ezrabibleapp.net"
+                        >
+                            Project website
+                        </a>
+                    
+                
+                
+            </div>
+        </div>
+    </div>
+</div>
+    <div id="main">
+        <div
+            class="sidebar "
+            id="sidebarNav"
+        >
+            
+            <nav>
+                
+                    <h2><a href="index.html">Documentation</a></h2><div class="category"><h3>Classes</h3><ul><li><a href="AssistantCheckbox.html">AssistantCheckbox</a></li><li><a href="AssistantStepsAddModules.html">AssistantStepsAddModules</a></li><li><a href="AssistantStepsRemoveModules.html">AssistantStepsRemoveModules</a></li><li><a href="CloudModuleHelper.html">CloudModuleHelper</a></li><li><a href="CloudSyncDropboxAdapter.html">CloudSyncDropboxAdapter</a></li><li><a href="CloudSyncNextcloudAdapter.html">CloudSyncNextcloudAdapter</a></li><li><a href="CloudSyncProviderRegistry.html">CloudSyncProviderRegistry</a></li><li><a href="CloudSyncSettingsService.html">CloudSyncSettingsService</a></li><li><a href="CloudSyncStatusService.html">CloudSyncStatusService</a></li><li><a href="ConfigOption.html">ConfigOption</a></li><li><a href="CordovaPlatform.html">CordovaPlatform</a></li><li><a href="CustomModuleRepoController.html">CustomModuleRepoController</a></li><li><a href="CustomRepositoryHelper.html">CustomRepositoryHelper</a></li><li><a href="DbHelper.html">DbHelper</a></li><li><a href="DropboxSync.html">DropboxSync</a></li><li><a href="ElectronPlatform.html">ElectronPlatform</a></li><li><a href="HierarchicalObjectCache.html">HierarchicalObjectCache</a></li><li><a href="I18nIpcBackend.html">I18nIpcBackend</a></li><li><a href="IPC.html">IPC</a></li><li><a href="InfoPopup.html">InfoPopup</a></li><li><a href="IpcDb.html">IpcDb</a></li><li><a href="IpcDbHandler.html">IpcDbHandler</a></li><li><a href="IpcGeneral.html">IpcGeneral</a></li><li><a href="IpcGeneralHandler.html">IpcGeneralHandler</a></li><li><a href="IpcI18n.html">IpcI18n</a></li><li><a href="IpcI18nHandler.html">IpcI18nHandler</a></li><li><a href="IpcMain.html">IpcMain</a></li><li><a href="IpcNsi.html">IpcNsi</a></li><li><a href="IpcNsiHandler.html">IpcNsiHandler</a></li><li><a href="IpcRenderer.html">IpcRenderer</a></li><li><a href="IpcSettings.html">IpcSettings</a></li><li><a href="IpcSettingsHandler.html">IpcSettingsHandler</a></li><li><a href="ItemListManager.html">ItemListManager</a></li><li><a href="LoadingIndicator.html">LoadingIndicator</a></li><li><a href="LocaleSwitch.html">LocaleSwitch</a></li><li><a href="NewReleaseChecker.html">NewReleaseChecker</a></li><li><a href="NextcloudSync.html">NextcloudSync</a></li><li><a href="OpenScripturesHebrewMorphologyParser.html">OpenScripturesHebrewMorphologyParser</a></li><li><a href="PackardGreekMorphologyParser.html">PackardGreekMorphologyParser</a></li><li><a href="PanelButtons.html">PanelButtons</a></li><li><a href="ReferenceBoxHelper.html">ReferenceBoxHelper</a></li><li><a href="RemoteFileSync.html">RemoteFileSync</a></li><li><a href="RobinsonGreekMorphologyParser.html">RobinsonGreekMorphologyParser</a></li><li><a href="SelectOption.html">SelectOption</a></li><li><a href="SingleWordHighlighter.html">SingleWordHighlighter</a></li><li><a href="StartupProfiling.html">StartupProfiling</a></li><li><a href="StepInstall.html">StepInstall</a></li><li><a href="StepRemove.html">StepRemove</a></li><li><a href="StrongsIndexHelper.html">StrongsIndexHelper</a></li><li><a href="Tab.html">Tab</a></li><li><a href="TagDistributionMatrix.html">TagDistributionMatrix</a></li><li><a href="TagGroupAssignmentList.html">TagGroupAssignmentList</a></li><li><a href="TagGroupList.html">TagGroupList</a></li><li><a href="TagGroupManager.html">TagGroupManager</a></li><li><a href="TagList.html">TagList</a></li><li><a href="TagListMenu.html">TagListMenu</a></li><li><a href="TagManager.html">TagManager</a></li><li><a href="TagStatistics.html">TagStatistics</a></li><li><a href="TagStore.html">TagStore</a></li><li><a href="TextField.html">TextField</a></li><li><a href="UiHelper.html">UiHelper</a></li><li><a href="UnlockDialog.html">UnlockDialog</a></li><li><a href="UpdateRepositories.html">UpdateRepositories</a></li><li><a href="VerseBox.html">VerseBox</a></li><li><a href="VerseBoxHelper.html">VerseBoxHelper</a></li><li><a href="VerseContextController.html">VerseContextController</a></li><li><a href="VerseContextMenu.html">VerseContextMenu</a></li><li><a href="VerseReferenceHelper.html">VerseReferenceHelper</a></li><li><a href="VerseSearch.html">VerseSearch</a></li><li><a href="VinesHelper.html">VinesHelper</a></li><li><a href="module-FuzzySearch-FuzzySearch.html">FuzzySearch</a></li><li><a href="module-ModuleAssistant-ModuleAssistant.html">ModuleAssistant</a></li><li><a href="module-StepLanguages-StepLanguages.html">StepLanguages</a></li><li><a href="module-StepModulesRemove-StepModulesRemove.html">StepModulesRemove</a></li><li><a href="module-StepModules-StepModules.html">StepModules</a></li><li><a href="module-StepRepositories-StepRepositories.html">StepRepositories</a></li></ul><h3>Global</h3><ul><li><a href="global.html#REPOSITORY_NAMES">REPOSITORY_NAMES</a></li><li><a href="global.html#SWORD_MODULE_TYPE">SWORD_MODULE_TYPE</a></li><li><a href="global.html#createCloudStorageProvider">createCloudStorageProvider</a></li><li><a href="global.html#createSyncProvider">createSyncProvider</a></li><li><a href="global.html#crypto">crypto</a></li><li><a href="global.html#getActiveCloudSyncProvider">getActiveCloudSyncProvider</a></li><li><a href="global.html#getCachedItem">getCachedItem</a></li><li><a href="global.html#getLanguageCode">getLanguageCode</a></li><li><a href="global.html#getModuleKey">getModuleKey</a></li><li><a href="global.html#hasCloudStorageCredentials">hasCloudStorageCredentials</a></li><li><a href="global.html#listCheckboxSection">listCheckboxSection</a></li><li><a href="global.html#saveSyncState">saveSyncState</a></li><li><a href="global.html#subscribe">subscribe</a></li></ul></div><div class="category"><h2>Component</h2><h3>Modules</h3><ul><li><a href="module-FuzzySearch.html">FuzzySearch</a></li><li><a href="module-ModuleAssistant.html">ModuleAssistant</a></li><li><a href="module-StepLanguages.html">StepLanguages</a></li><li><a href="module-StepModules.html">StepModules</a></li><li><a href="module-StepModulesRemove.html">StepModulesRemove</a></li><li><a href="module-StepRepositories.html">StepRepositories</a></li></ul><h3>Classes</h3><ul><li><a href="AssignLastTagButton.html">AssignLastTagButton</a></li><li><a href="BookSelectionMenu.html">BookSelectionMenu</a></li><li><a href="CommentaryPanel.html">CommentaryPanel</a></li><li><a href="DictionaryPanel.html">DictionaryPanel</a></li><li><a href="DocxExport.html">DocxExport</a></li><li><a href="EmojiButtonTrigger.html">EmojiButtonTrigger</a></li><li><a href="ExactPhraseHighlighter.html">ExactPhraseHighlighter</a></li><li><a href="NavigationPane.html">NavigationPane</a></li><li><a href="NoteFilesPanel.html">NoteFilesPanel</a></li><li><a href="OptionsMenu.html">OptionsMenu</a></li><li><a href="StrongsOccurrencesHelper.html">StrongsOccurrencesHelper</a></li><li><a href="SwordNotes.html">SwordNotes</a></li><li><a href="TabSearch.html">TabSearch</a></li><li><a href="TagAssignmentPanel.html">TagAssignmentPanel</a></li><li><a href="TagDialogManager.html">TagDialogManager</a></li><li><a href="TagListFilter.html">TagListFilter</a></li><li><a href="TagListRenderer.html">TagListRenderer</a></li><li><a href="TagOperationsManager.html">TagOperationsManager</a></li><li><a href="TagSelectionMenu.html">TagSelectionMenu</a></li><li><a href="TextSizeSettings.html">TextSizeSettings</a></li><li><a href="TranslationComparison.html">TranslationComparison</a></li><li><a href="VerseListPopup.html">VerseListPopup</a></li><li><a href="VerseSelection.html">VerseSelection</a></li><li><a href="VerseStatisticsChart.html">VerseStatisticsChart</a></li><li><a href="VinesHelper.html">VinesHelper</a></li><li><a href="WordStudyPanel.html">WordStudyPanel</a></li></ul></div><div class="category"><h2>Controller</h2><h3>Modules</h3><ul><li><a href="module-clipboardController.html">clipboardController</a></li><li><a href="module-cloudSyncController.html">cloudSyncController</a></li><li><a href="module-cloudZipInstallController.html">cloudZipInstallController</a></li><li><a href="module-customRepoController.html">customRepoController</a></li><li><a href="module-eventController.html">eventController</a></li><li><a href="module-fullscreenController.html">fullscreenController</a></li><li><a href="module-i18nController.html">i18nController</a></li><li><a href="module-moduleUpdateController.html">moduleUpdateController</a></li><li><a href="module-referenceVerseController.html">referenceVerseController</a></li><li><a href="module-verseListController.html">verseListController</a></li></ul><h3>Classes</h3><ul><li><a href="AppController.html">AppController</a></li><li><a href="MobileTabController.html">MobileTabController</a></li><li><a href="ModuleSearchController.html">ModuleSearchController</a></li><li><a href="NotesController.html">NotesController</a></li><li><a href="TabController.html">TabController</a></li><li><a href="TextController.html">TextController</a></li><li><a href="ThemeController.html">ThemeController</a></li><li><a href="TranslationController.html">TranslationController</a></li><li><a href="WordStudyController.html">WordStudyController</a></li></ul><h3>Global</h3><ul><li><a href="global.html#generateDocument">generateDocument</a></li><li><a href="global.html#saveWordDocument">saveWordDocument</a></li></ul></div><div class="category"><h2>Helper</h2><h3>Modules</h3><ul><li><a href="module-cloudSyncConfigHelper.html">cloudSyncConfigHelper</a></li><li><a href="module-rtf_helper.html">rtf_helper</a></li><li><a href="module-sword_module_helper.html">sword_module_helper</a></li><li><a href="module-sword_url_helper.html">sword_url_helper</a></li><li><a href="module-verse_list_title_helper.html">verse_list_title_helper</a></li></ul></div><div class="category"><h2>Model</h2><h3><a href="global.html">Global</a></h3></div><div class="category"><h2>Startup</h2><h3>Modules</h3><ul><li><a href="module-ezra_init.html">ezra_init</a></li><li><a href="module-platform_init.html">platform_init</a></li></ul><h3>Classes</h3><ul><li><a href="Startup.html">Startup</a></li></ul></div><div class="category"><h2>Utility</h2><h3>Modules</h3><ul><li><a href="module-cloudSyncProvider.html">cloudSyncProvider</a></li><li><a href="module-emojiHelper.html">emojiHelper</a></li><li><a href="module-ezraHelper.html">ezraHelper</a></li><li><a href="module-fsHelper.html">fsHelper</a></li><li><a href="module-i18NHelper.html">i18NHelper</a></li><li><a href="module-languageMapper.html">languageMapper</a></li></ul></div>
+                
+            </nav>
+        </div>
+        <div class="core" id="main-content-wrapper">
+            <div class="content">
+                <header class="page-title">
+                    <p>Source</p>
+                    <h1>frontend/components/tool_panel/panel_buttons.js</h1>
+                </header>
+                
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/* This file is part of Ezra Bible App.
+
+   Copyright (C) 2019 - 2026 Ezra Bible App Development Team &lt;contact@ezrabibleapp.net>
+
+   Ezra Bible App is free software: you can redistribute it and/or modify
+   it under the terms of the GNU General Public License as published by
+   the Free Software Foundation, either version 2 of the License, or
+   (at your option) any later version.
+
+   Ezra Bible App is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+   GNU General Public License for more details.
+
+   You should have received a copy of the GNU General Public License
+   along with Ezra Bible App. See the file LICENSE.
+   If not, see &lt;http://www.gnu.org/licenses/>. */
+
+const { html } = require('../../helpers/ezra_helper.js');
+const eventController = require('../../controllers/event_controller.js');
+const PlatformHelper = require('../../../lib/platform_helper.js');
+
+const SETTINGS_KEY = "activeToolPanel";
+
+const template = html`
+  &lt;link href="css/mobile.css" media="screen" rel="stylesheet" type="text/css" />
+
+  &lt;style>
+    :host {
+       height: 100%;
+    }
+    #panel-switches {
+     --icon-size: 1em; 
+     --button-size: calc(var(--icon-size) + 1em);
+     height: 100%;
+     width: var(--button-size);
+     display: flex;
+     flex-direction: column;
+     align-items: flex-start;
+     margin-inline-end: 0.5em;
+     margin-left: 0.2em;
+   }
+   
+   ::slotted(button:not(.hidden)) {
+     font-size: var(--icon-size) !important; /* There is an issue with ::slotted specificity: https://github.com/w3c/csswg-drafts/issues/6466 */
+     display: block !important;  /* The unslotted buttons were hidden by default, because they already existed in the DOM before the Android permissions dialogue is shown. */
+
+     color: #8e8e8e;
+     width: var(--button-size);
+     height: var(--button-size);
+     background: none;
+     padding: 0;
+     border: 1px solid #8e8e8e;
+     border-radius: var(--border-radius);
+     margin-block-end: 0.5em;
+     cursor: pointer;
+   }
+
+   /* PORTRAIT */
+   @media screen and (max-aspect-ratio: 13/10) {
+     #panel-switches {
+       height: var(--button-size);
+       width: 100%;
+       flex-direction: row;
+       margin-block-start: 0.5em;
+       margin-inline-end: 0;
+     }
+     ::slotted(button) {
+       margin-inline-end: 0.5em;
+       margin-block-end: 0;
+     }
+   }
+
+   ::slotted(button.active),
+   ::slotted(button:hover)  {
+     color: white;
+     border-color: var(--highlight-border-color);
+     background: var(--accent-color);
+   }
+
+   ::slotted(button.no-hover) {
+     color: #8e8e8e;
+     border: 1px solid #8e8e8e;
+     background: unset;
+   }
+
+   ::slotted(button:disabled) {
+     color: var(--disabled-button-color);
+     border-color: var(--disabled-button-color);
+     background-color: transparent;
+     opacity: 0.8;
+   }
+  &lt;/style>
+    
+   &lt;nav id="panel-switches">
+     &lt;slot>&lt;/slot>
+   &lt;/nav>
+   `;
+
+class PanelButtons extends HTMLElement {
+  constructor() {
+    super();
+
+    this.attachShadow({ mode: 'open' });
+    this.shadowRoot.appendChild(template.content.cloneNode(true));
+
+    this.toolPanelElement = null;
+    this._activePanel = null;
+    this.panelEvents = {};
+    this._disabledPanels = new Set();
+
+    this._platformHelper = new PlatformHelper();
+  }
+
+  async connectedCallback() {
+    this.toolPanelElement = document.querySelector('#tool-panel');
+    let activePanelSetting = await ipcSettings.get(SETTINGS_KEY, null);
+
+    if (typeof(activePanelSetting) == 'string') {
+      this._activePanel = await ipcSettings.get(SETTINGS_KEY, null);
+    }
+
+    const slottedElements = this.shadowRoot.querySelector('slot').assignedElements();
+    slottedElements.forEach(el => {
+      this._initButton(el);
+    });
+
+    if (!this._activePanel || this._platformHelper.isMobile()) {
+      this._activePanel = '';
+      this.toolPanelElement.classList.add('hidden');
+    } else {
+      await this._togglePanel(this._activePanel, true);
+    }
+
+    // Subscribe to tab-added event to close panel in portrait mode on mobile/tablet
+    eventController.subscribe('on-tab-added', () => {
+      this._handleTabAdded().catch(err => {
+        console.error('Error handling tab added event:', err);
+      });
+    });
+    
+  }
+
+  _initButton(buttonElement) {
+    if (!buttonElement.hasAttribute('rel')) {
+      console.error('Attribute "rel" is required for panel buttons!');
+      return;
+    }
+    const targetPanel = buttonElement.getAttribute('rel');
+
+    if (!buttonElement.hasAttribute('event')) {
+      console.error('Attribute "event" is required for panel buttons!');
+      return;
+    }
+    this.panelEvents[targetPanel] = buttonElement.getAttribute('event');
+
+    const defaultOpen = (buttonElement.getAttribute('default') == 'true');
+    if (this._activePanel === null &amp;&amp; defaultOpen) {
+      this._activePanel = targetPanel;
+    }
+
+    buttonElement.addEventListener('click', async (e) => {
+      eventController.publish('on-button-clicked');
+      e.preventDefault();
+      await this._updatePanels(targetPanel);
+    });
+  }
+  
+  async _updatePanels(targetPanel, hideIfActive=true) {
+    if (!targetPanel || this._disabledPanels.has(targetPanel)) return;
+
+    // if active panel - hide the whole tool panel
+    if (this._activePanel === targetPanel) {
+      if (hideIfActive) {
+        this._activePanel = '';
+        this.toolPanelElement.classList.add('hidden');
+        this._togglePanel(targetPanel, false);
+      }
+    } else {
+      this._togglePanel(this._activePanel, false);
+
+      this._activePanel = targetPanel;
+      this._togglePanel(targetPanel, true);
+      this.toolPanelElement.classList.remove('hidden');
+    }
+
+    await ipcSettings.set(SETTINGS_KEY, this._activePanel);
+  }
+
+  async _togglePanel(panelId, setActive) {
+    if (!panelId) return;
+
+    const buttonElement = this._getButtonForPanel(panelId);
+    const panelElement = this.toolPanelElement.querySelector(`#${panelId}`);
+
+    if (!buttonElement || !panelElement) {
+      console.error(`Button or panel "${panelId} is not found in the DOM`);
+      return;
+    }  
+
+    if (setActive) {
+      if (this._platformHelper.isCordova()) {
+        buttonElement.classList.remove('no-hover');
+      }
+
+      buttonElement.classList.add('active');
+      panelElement.classList.add('active');
+    } else {
+      if (this._platformHelper.isCordova()) {
+        buttonElement.classList.add('no-hover');
+      }
+
+      buttonElement.classList.remove('active');
+      panelElement.classList.remove('active');
+    }
+
+    // Publish generic panel switched event for global listeners with a delay of 100ms
+    setTimeout(async () => {
+      await eventController.publishAsync('on-panel-switched', setActive);
+    }, 100);
+
+    // Publish specific panel event
+    await eventController.publishAsync(this.panelEvents[panelId], setActive);
+  }
+
+  _getButtonForPanel(panelId) {
+    const buttonElement = this.querySelector(`button[rel="${panelId}"]`);
+    if (!buttonElement) {
+      console.log(`Button for panel "#${panelId} is not found in the DOM`);
+    }
+    return buttonElement;
+  }
+
+  get activePanel() {
+    return this._activePanel;
+  }
+
+  set activePanel(panelId) {
+    this._updatePanels(panelId, false);
+  }
+  
+  disable(panelId) {
+    const button = this._getButtonForPanel(panelId);
+    if (!button) return;
+
+    if (panelId === this._activePanel) {
+      const toSwitchButton = button.previousElementSibling || button.nextElementSibling;
+      const toSwitchPanel = toSwitchButton ? toSwitchButton.getAttribute('rel') : panelId;
+      this._updatePanels(toSwitchPanel);
+    }
+
+    button.disabled = true;
+    this._disabledPanels.add(panelId);
+  }
+
+  enable(panelId) {
+    const button = this._getButtonForPanel(panelId);
+    if (!button) return;
+
+    button.disabled = false;
+    this._disabledPanels.delete(panelId);
+  }
+
+  async _handleTabAdded() {
+    // Check if toolPanelElement is available
+    if (!this.toolPanelElement) {
+      return;
+    }
+
+    // Check if we're in portrait mode on a mobile/tablet device
+    let isPortrait = false;
+    
+    // On Cordova (native mobile apps), use screen.orientation API
+    // On desktop/web, always use aspect ratio for reliability
+    if (this._platformHelper.isCordova() &amp;&amp; typeof screen !== 'undefined' &amp;&amp; screen.orientation &amp;&amp; screen.orientation.type) {
+      isPortrait = screen.orientation.type.startsWith('portrait');
+    } else {
+      // Check aspect ratio (portrait if height/width > 13/10)
+      // This matches the CSS media query: max-aspect-ratio: 13/10
+      const aspectRatio = window.innerHeight / window.innerWidth;
+      isPortrait = aspectRatio > 13 / 10;
+    }
+    
+    const isMobile = this._platformHelper.isMobile() || this._platformHelper.isCordova();
+    const isPanelOpen = this._activePanel !== '' &amp;&amp; !this.toolPanelElement.classList.contains('hidden');
+
+    // Close the panel if in portrait mode on mobile and panel is open
+    if (isPortrait &amp;&amp; isMobile &amp;&amp; isPanelOpen) {
+      const currentPanel = this._activePanel;
+      this._activePanel = '';
+      this.toolPanelElement.classList.add('hidden');
+      await this._togglePanel(currentPanel, false);
+      await ipcSettings.set(SETTINGS_KEY, this._activePanel);
+    }
+  }
+
+}
+
+customElements.define('panel-buttons', PanelButtons);
+module.exports = PanelButtons;
+
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+            </div>
+            
+        </div>
+        <div id="side-nav" class="side-nav">
+        </div>
+    </div>
+<script src="scripts/app.min.js"></script>
+<script>PR.prettyPrint();</script>
+<script src="scripts/linenumber.js"> </script>
+
+
+</body>
+</html>

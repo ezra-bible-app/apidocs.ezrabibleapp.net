@@ -1,0 +1,479 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ezra Bible App Design Docs frontend/components/tool_panel/word_study_panel/oshm_morphology_parser.js</title>
+
+  <script src="https://cdn.jsdelivr.net/gh/google/code-prettify@master/loader/run_prettify.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="./build/entry.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <!--[if lt IE 9]>
+    <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+  <![endif]-->
+  <link href="https://fonts.googleapis.com/css?family=Roboto:100,400,700|Inconsolata,700" rel="stylesheet">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css" integrity="sha384-UHRtZLI+pbxtHCWp1t77Bi1L4ZtiqrqD80Kn4Z8NTSRyMA2Fd33n5dQ8lWUE00s/" crossorigin="anonymous">
+  <link type="text/css" rel="stylesheet" href="https://jmblog.github.io/color-themes-for-google-code-prettify/themes/tomorrow-night.min.css">
+  <link type="text/css" rel="stylesheet" href="styles/app.min.css">
+  <link type="text/css" rel="stylesheet" href="styles/iframe.css">
+  <link type="text/css" rel="stylesheet" href="style.css">
+  <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+  
+</head>
+
+
+
+<body class="layout small-header">
+    <div id="stickyNavbarOverlay"></div>
+    
+
+<div class="top-nav">
+    <div class="inner">
+        <a id="hamburger" role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </a>
+        <div class="logo">
+            
+             
+                <a href="index.html">
+                    <h1 class="navbar-item">Ezra Bible App Design Documentation</h1>
+                </a>
+            
+        </div>
+        <div class="menu">
+            
+            <div class="navigation">
+                <a
+                    href="index.html"
+                    class="link"
+                >
+                    Documentation
+                </a>
+                
+                 
+                    
+                        <a
+                            class="link user-link "
+                            href="https://github.com/ezra-bible-app/ezra-bible-app"
+                        >
+                            GitHub repo
+                        </a>
+                    
+                        <a
+                            class="link user-link "
+                            href="https://ezrabibleapp.net"
+                        >
+                            Project website
+                        </a>
+                    
+                
+                
+            </div>
+        </div>
+    </div>
+</div>
+    <div id="main">
+        <div
+            class="sidebar "
+            id="sidebarNav"
+        >
+            
+            <nav>
+                
+                    <h2><a href="index.html">Documentation</a></h2><div class="category"><h3>Classes</h3><ul><li><a href="AssistantCheckbox.html">AssistantCheckbox</a></li><li><a href="AssistantStepsAddModules.html">AssistantStepsAddModules</a></li><li><a href="AssistantStepsRemoveModules.html">AssistantStepsRemoveModules</a></li><li><a href="CloudModuleHelper.html">CloudModuleHelper</a></li><li><a href="CloudSyncDropboxAdapter.html">CloudSyncDropboxAdapter</a></li><li><a href="CloudSyncNextcloudAdapter.html">CloudSyncNextcloudAdapter</a></li><li><a href="CloudSyncProviderRegistry.html">CloudSyncProviderRegistry</a></li><li><a href="CloudSyncSettingsService.html">CloudSyncSettingsService</a></li><li><a href="CloudSyncStatusService.html">CloudSyncStatusService</a></li><li><a href="ConfigOption.html">ConfigOption</a></li><li><a href="CordovaPlatform.html">CordovaPlatform</a></li><li><a href="CustomModuleRepoController.html">CustomModuleRepoController</a></li><li><a href="CustomRepositoryHelper.html">CustomRepositoryHelper</a></li><li><a href="DbHelper.html">DbHelper</a></li><li><a href="DropboxSync.html">DropboxSync</a></li><li><a href="ElectronPlatform.html">ElectronPlatform</a></li><li><a href="HierarchicalObjectCache.html">HierarchicalObjectCache</a></li><li><a href="I18nIpcBackend.html">I18nIpcBackend</a></li><li><a href="IPC.html">IPC</a></li><li><a href="InfoPopup.html">InfoPopup</a></li><li><a href="IpcDb.html">IpcDb</a></li><li><a href="IpcDbHandler.html">IpcDbHandler</a></li><li><a href="IpcGeneral.html">IpcGeneral</a></li><li><a href="IpcGeneralHandler.html">IpcGeneralHandler</a></li><li><a href="IpcI18n.html">IpcI18n</a></li><li><a href="IpcI18nHandler.html">IpcI18nHandler</a></li><li><a href="IpcMain.html">IpcMain</a></li><li><a href="IpcNsi.html">IpcNsi</a></li><li><a href="IpcNsiHandler.html">IpcNsiHandler</a></li><li><a href="IpcRenderer.html">IpcRenderer</a></li><li><a href="IpcSettings.html">IpcSettings</a></li><li><a href="IpcSettingsHandler.html">IpcSettingsHandler</a></li><li><a href="ItemListManager.html">ItemListManager</a></li><li><a href="LoadingIndicator.html">LoadingIndicator</a></li><li><a href="LocaleSwitch.html">LocaleSwitch</a></li><li><a href="NewReleaseChecker.html">NewReleaseChecker</a></li><li><a href="NextcloudSync.html">NextcloudSync</a></li><li><a href="OpenScripturesHebrewMorphologyParser.html">OpenScripturesHebrewMorphologyParser</a></li><li><a href="PackardGreekMorphologyParser.html">PackardGreekMorphologyParser</a></li><li><a href="PanelButtons.html">PanelButtons</a></li><li><a href="ReferenceBoxHelper.html">ReferenceBoxHelper</a></li><li><a href="RemoteFileSync.html">RemoteFileSync</a></li><li><a href="RobinsonGreekMorphologyParser.html">RobinsonGreekMorphologyParser</a></li><li><a href="SelectOption.html">SelectOption</a></li><li><a href="SingleWordHighlighter.html">SingleWordHighlighter</a></li><li><a href="StartupProfiling.html">StartupProfiling</a></li><li><a href="StepInstall.html">StepInstall</a></li><li><a href="StepRemove.html">StepRemove</a></li><li><a href="StrongsIndexHelper.html">StrongsIndexHelper</a></li><li><a href="Tab.html">Tab</a></li><li><a href="TagDistributionMatrix.html">TagDistributionMatrix</a></li><li><a href="TagGroupAssignmentList.html">TagGroupAssignmentList</a></li><li><a href="TagGroupList.html">TagGroupList</a></li><li><a href="TagGroupManager.html">TagGroupManager</a></li><li><a href="TagList.html">TagList</a></li><li><a href="TagListMenu.html">TagListMenu</a></li><li><a href="TagManager.html">TagManager</a></li><li><a href="TagStatistics.html">TagStatistics</a></li><li><a href="TagStore.html">TagStore</a></li><li><a href="TextField.html">TextField</a></li><li><a href="UiHelper.html">UiHelper</a></li><li><a href="UnlockDialog.html">UnlockDialog</a></li><li><a href="UpdateRepositories.html">UpdateRepositories</a></li><li><a href="VerseBox.html">VerseBox</a></li><li><a href="VerseBoxHelper.html">VerseBoxHelper</a></li><li><a href="VerseContextController.html">VerseContextController</a></li><li><a href="VerseContextMenu.html">VerseContextMenu</a></li><li><a href="VerseReferenceHelper.html">VerseReferenceHelper</a></li><li><a href="VerseSearch.html">VerseSearch</a></li><li><a href="VinesHelper.html">VinesHelper</a></li><li><a href="module-FuzzySearch-FuzzySearch.html">FuzzySearch</a></li><li><a href="module-ModuleAssistant-ModuleAssistant.html">ModuleAssistant</a></li><li><a href="module-StepLanguages-StepLanguages.html">StepLanguages</a></li><li><a href="module-StepModulesRemove-StepModulesRemove.html">StepModulesRemove</a></li><li><a href="module-StepModules-StepModules.html">StepModules</a></li><li><a href="module-StepRepositories-StepRepositories.html">StepRepositories</a></li></ul><h3>Global</h3><ul><li><a href="global.html#REPOSITORY_NAMES">REPOSITORY_NAMES</a></li><li><a href="global.html#SWORD_MODULE_TYPE">SWORD_MODULE_TYPE</a></li><li><a href="global.html#createCloudStorageProvider">createCloudStorageProvider</a></li><li><a href="global.html#createSyncProvider">createSyncProvider</a></li><li><a href="global.html#crypto">crypto</a></li><li><a href="global.html#getActiveCloudSyncProvider">getActiveCloudSyncProvider</a></li><li><a href="global.html#getCachedItem">getCachedItem</a></li><li><a href="global.html#getLanguageCode">getLanguageCode</a></li><li><a href="global.html#getModuleKey">getModuleKey</a></li><li><a href="global.html#hasCloudStorageCredentials">hasCloudStorageCredentials</a></li><li><a href="global.html#listCheckboxSection">listCheckboxSection</a></li><li><a href="global.html#saveSyncState">saveSyncState</a></li><li><a href="global.html#subscribe">subscribe</a></li></ul></div><div class="category"><h2>Component</h2><h3>Modules</h3><ul><li><a href="module-FuzzySearch.html">FuzzySearch</a></li><li><a href="module-ModuleAssistant.html">ModuleAssistant</a></li><li><a href="module-StepLanguages.html">StepLanguages</a></li><li><a href="module-StepModules.html">StepModules</a></li><li><a href="module-StepModulesRemove.html">StepModulesRemove</a></li><li><a href="module-StepRepositories.html">StepRepositories</a></li></ul><h3>Classes</h3><ul><li><a href="AssignLastTagButton.html">AssignLastTagButton</a></li><li><a href="BookSelectionMenu.html">BookSelectionMenu</a></li><li><a href="CommentaryPanel.html">CommentaryPanel</a></li><li><a href="DictionaryPanel.html">DictionaryPanel</a></li><li><a href="DocxExport.html">DocxExport</a></li><li><a href="EmojiButtonTrigger.html">EmojiButtonTrigger</a></li><li><a href="ExactPhraseHighlighter.html">ExactPhraseHighlighter</a></li><li><a href="NavigationPane.html">NavigationPane</a></li><li><a href="NoteFilesPanel.html">NoteFilesPanel</a></li><li><a href="OptionsMenu.html">OptionsMenu</a></li><li><a href="StrongsOccurrencesHelper.html">StrongsOccurrencesHelper</a></li><li><a href="SwordNotes.html">SwordNotes</a></li><li><a href="TabSearch.html">TabSearch</a></li><li><a href="TagAssignmentPanel.html">TagAssignmentPanel</a></li><li><a href="TagDialogManager.html">TagDialogManager</a></li><li><a href="TagListFilter.html">TagListFilter</a></li><li><a href="TagListRenderer.html">TagListRenderer</a></li><li><a href="TagOperationsManager.html">TagOperationsManager</a></li><li><a href="TagSelectionMenu.html">TagSelectionMenu</a></li><li><a href="TextSizeSettings.html">TextSizeSettings</a></li><li><a href="TranslationComparison.html">TranslationComparison</a></li><li><a href="VerseListPopup.html">VerseListPopup</a></li><li><a href="VerseSelection.html">VerseSelection</a></li><li><a href="VerseStatisticsChart.html">VerseStatisticsChart</a></li><li><a href="VinesHelper.html">VinesHelper</a></li><li><a href="WordStudyPanel.html">WordStudyPanel</a></li></ul></div><div class="category"><h2>Controller</h2><h3>Modules</h3><ul><li><a href="module-clipboardController.html">clipboardController</a></li><li><a href="module-cloudSyncController.html">cloudSyncController</a></li><li><a href="module-cloudZipInstallController.html">cloudZipInstallController</a></li><li><a href="module-customRepoController.html">customRepoController</a></li><li><a href="module-eventController.html">eventController</a></li><li><a href="module-fullscreenController.html">fullscreenController</a></li><li><a href="module-i18nController.html">i18nController</a></li><li><a href="module-moduleUpdateController.html">moduleUpdateController</a></li><li><a href="module-referenceVerseController.html">referenceVerseController</a></li><li><a href="module-verseListController.html">verseListController</a></li></ul><h3>Classes</h3><ul><li><a href="AppController.html">AppController</a></li><li><a href="MobileTabController.html">MobileTabController</a></li><li><a href="ModuleSearchController.html">ModuleSearchController</a></li><li><a href="NotesController.html">NotesController</a></li><li><a href="TabController.html">TabController</a></li><li><a href="TextController.html">TextController</a></li><li><a href="ThemeController.html">ThemeController</a></li><li><a href="TranslationController.html">TranslationController</a></li><li><a href="WordStudyController.html">WordStudyController</a></li></ul><h3>Global</h3><ul><li><a href="global.html#generateDocument">generateDocument</a></li><li><a href="global.html#saveWordDocument">saveWordDocument</a></li></ul></div><div class="category"><h2>Helper</h2><h3>Modules</h3><ul><li><a href="module-cloudSyncConfigHelper.html">cloudSyncConfigHelper</a></li><li><a href="module-rtf_helper.html">rtf_helper</a></li><li><a href="module-sword_module_helper.html">sword_module_helper</a></li><li><a href="module-sword_url_helper.html">sword_url_helper</a></li><li><a href="module-verse_list_title_helper.html">verse_list_title_helper</a></li></ul></div><div class="category"><h2>Model</h2><h3><a href="global.html">Global</a></h3></div><div class="category"><h2>Startup</h2><h3>Modules</h3><ul><li><a href="module-ezra_init.html">ezra_init</a></li><li><a href="module-platform_init.html">platform_init</a></li></ul><h3>Classes</h3><ul><li><a href="Startup.html">Startup</a></li></ul></div><div class="category"><h2>Utility</h2><h3>Modules</h3><ul><li><a href="module-cloudSyncProvider.html">cloudSyncProvider</a></li><li><a href="module-emojiHelper.html">emojiHelper</a></li><li><a href="module-ezraHelper.html">ezraHelper</a></li><li><a href="module-fsHelper.html">fsHelper</a></li><li><a href="module-i18NHelper.html">i18NHelper</a></li><li><a href="module-languageMapper.html">languageMapper</a></li></ul></div>
+                
+            </nav>
+        </div>
+        <div class="core" id="main-content-wrapper">
+            <div class="content">
+                <header class="page-title">
+                    <p>Source</p>
+                    <h1>frontend/components/tool_panel/word_study_panel/oshm_morphology_parser.js</h1>
+                </header>
+                
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/* This file is part of Ezra Bible App.
+
+   Copyright (C) 2019 - 2026 Ezra Bible App Development Team &lt;contact@ezrabibleapp.net>
+
+   Ezra Bible App is free software: you can redistribute it and/or modify
+   it under the terms of the GNU General Public License as published by
+   the Free Software Foundation, either version 2 of the License, or
+   (at your option) any later version.
+
+   Ezra Bible App is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+   GNU General Public License for more details.
+
+   You should have received a copy of the GNU General Public License
+   along with Ezra Bible App. See the file LICENSE.
+   If not, see &lt;http://www.gnu.org/licenses/>. */
+
+/**
+ * Parses Open Scriptures Hebrew Morphology (OSHM) codes.
+ *
+ * These codes are used by the Open Scriptures Hebrew Bible SWORD module
+ * to tag each word with grammatical information. Codes are prefixed with
+ * a language character (H=Hebrew, A=Aramaic) and use slash-separated
+ * segments for prefixes, main word, and suffixes.
+ *
+ * Code format: Language[Prefix/...]/MainWord[/Suffix]
+ *   - Language: H (Hebrew) or A (Aramaic)
+ *   - Each segment starts with a POS character: A (Adjective), C (Conjunction),
+ *     D (Adverb), N (Noun), P (Pronoun), R (Preposition), S (Suffix),
+ *     T (Particle), V (Verb)
+ *   - Attributes follow POS: type, stem (verbs), conjugation (verbs),
+ *     person, gender, number, state — depending on POS
+ *   - 'x' is used as a placeholder for unknown/unnecessary values
+ *
+ * Reference:
+ *   - OSHM spec: https://hb.openscriptures.org/parsing/HebrewMorphologyCodes.html
+ */
+class OpenScripturesHebrewMorphologyParser {
+
+  constructor() {
+    this.language = {
+      H: "Hebrew",
+      A: "Aramaic"
+    };
+
+    this.adjectiveType = {
+      a: "Adjective",
+      c: "Cardinal Number",
+      g: "Gentilic",
+      o: "Ordinal Number"
+    };
+
+    this.nounType = {
+      c: "Common",
+      g: "Gentilic",
+      p: "Proper Name"
+    };
+
+    this.pronounType = {
+      d: "Demonstrative",
+      f: "Indefinite",
+      i: "Interrogative",
+      p: "Personal",
+      r: "Relative"
+    };
+
+    this.prepositionType = {
+      d: "Definite Article"
+    };
+
+    this.suffixType = {
+      d: "Directional He",
+      h: "Paragogic He",
+      n: "Paragogic Nun",
+      p: "Pronominal"
+    };
+
+    this.particleType = {
+      a: "Affirmation",
+      d: "Definite Article",
+      e: "Exhortation",
+      i: "Interrogative",
+      j: "Interjection",
+      m: "Demonstrative",
+      n: "Negative",
+      o: "Direct Object Marker",
+      r: "Relative"
+    };
+
+    this.verbConjugation = {
+      p: "Perfect",
+      q: "Sequential Perfect",
+      i: "Imperfect",
+      w: "Sequential Imperfect",
+      h: "Cohortative",
+      j: "Jussive",
+      v: "Imperative",
+      r: "Participle Active",
+      s: "Participle Passive",
+      a: "Infinitive Absolute",
+      c: "Infinitive Construct"
+    };
+
+    // Case-sensitive: lowercase and uppercase map to different stems
+    this.hebrewVerbStem = {
+      q: "Qal",
+      N: "Niphal",
+      p: "Piel",
+      P: "Pual",
+      h: "Hiphil",
+      H: "Hophal",
+      t: "Hithpael",
+      o: "Polel",
+      O: "Polal",
+      r: "Hithpolel",
+      m: "Poel",
+      M: "Poal",
+      k: "Palel",
+      K: "Pulal",
+      Q: "Qal Passive",
+      l: "Pilpel",
+      L: "Polpal",
+      f: "Hithpalpel",
+      D: "Nithpael",
+      j: "Peal",
+      a: "Liphil",
+      i: "Pilel",
+      u: "Hothpaal",
+      c: "Tiphil",
+      v: "Hishtaphel",
+      w: "Nithpalel",
+      y: "Nithpoel",
+      z: "Hithpoel"
+    };
+
+    this.aramaicVerbStem = {
+      q: "Peal",
+      Q: "Peil",
+      u: "Hithpeel",
+      p: "Pael",
+      P: "Ithpaal",
+      M: "Hithpaal",
+      a: "Aphel",
+      h: "Haphel",
+      s: "Saphel",
+      e: "Shaphel",
+      H: "Hophal",
+      i: "Ithpeel",
+      t: "Hishtaphal",
+      v: "Ishtaphal",
+      w: "Hithaphal",
+      o: "Polel",
+      z: "Ithpolel",
+      r: "Hithpolel",
+      f: "Hithpalpel",
+      b: "Hephal",
+      c: "Tiphil",
+      m: "Poel",
+      l: "Palpel",
+      L: "Ithpalpel",
+      O: "Ithpolel",
+      G: "Ittaphal"
+    };
+
+    this.person = {
+      "1": "1st Person",
+      "2": "2nd Person",
+      "3": "3rd Person"
+    };
+
+    this.gender = {
+      b: "Both",
+      c: "Common",
+      f: "Feminine",
+      m: "Masculine"
+    };
+
+    this.number = {
+      d: "Dual",
+      p: "Plural",
+      s: "Singular"
+    };
+
+    this.state = {
+      a: "Absolute",
+      c: "Construct",
+      d: "Determined"
+    };
+
+    this._participleConjugations = new Set(['r', 's']);
+    this._infinitiveConjugations = new Set(['a', 'c']);
+  }
+
+  _parseSegment(segment, lang) {
+    const pos = segment[0];
+    const attrs = segment.slice(1);
+    const parts = [];
+
+    switch (pos) {
+      case 'A': {
+        // Adjective: type + gender + number + state
+        parts.push("Adjective");
+        if (attrs[0] &amp;&amp; attrs[0] !== 'x') {
+          var at = this.adjectiveType[attrs[0]];
+          if (at &amp;&amp; at !== "Adjective") parts.push(at);
+        }
+        if (attrs[1] &amp;&amp; attrs[1] !== 'x') parts.push(this.gender[attrs[1]]);
+        if (attrs[2] &amp;&amp; attrs[2] !== 'x') parts.push(this.number[attrs[2]]);
+        if (attrs[3] &amp;&amp; attrs[3] !== 'x') parts.push(this.state[attrs[3]]);
+        break;
+      }
+      case 'C': {
+        parts.push("Conjunction");
+        break;
+      }
+      case 'D': {
+        parts.push("Adverb");
+        break;
+      }
+      case 'N': {
+        // Noun: type + gender + number + state
+        parts.push("Noun");
+        if (attrs[0] &amp;&amp; attrs[0] !== 'x') parts.push(this.nounType[attrs[0]]);
+        if (attrs[1] &amp;&amp; attrs[1] !== 'x') parts.push(this.gender[attrs[1]]);
+        if (attrs[2] &amp;&amp; attrs[2] !== 'x') parts.push(this.number[attrs[2]]);
+        if (attrs[3] &amp;&amp; attrs[3] !== 'x') parts.push(this.state[attrs[3]]);
+        break;
+      }
+      case 'P': {
+        // Pronoun: type + person + gender + number
+        parts.push("Pronoun");
+        if (attrs[0] &amp;&amp; attrs[0] !== 'x') parts.push(this.pronounType[attrs[0]]);
+        if (attrs[1] &amp;&amp; attrs[1] !== 'x') parts.push(this.person[attrs[1]]);
+        if (attrs[2] &amp;&amp; attrs[2] !== 'x') parts.push(this.gender[attrs[2]]);
+        if (attrs[3] &amp;&amp; attrs[3] !== 'x') parts.push(this.number[attrs[3]]);
+        break;
+      }
+      case 'R': {
+        // Preposition: type
+        parts.push("Preposition");
+        if (attrs[0] &amp;&amp; attrs[0] !== 'x') parts.push(this.prepositionType[attrs[0]]);
+        break;
+      }
+      case 'S': {
+        // Suffix: type + person + gender + number
+        parts.push("Suffix");
+        if (attrs[0] &amp;&amp; attrs[0] !== 'x') parts.push(this.suffixType[attrs[0]]);
+        if (attrs[1] &amp;&amp; attrs[1] !== 'x') parts.push(this.person[attrs[1]]);
+        if (attrs[2] &amp;&amp; attrs[2] !== 'x') parts.push(this.gender[attrs[2]]);
+        if (attrs[3] &amp;&amp; attrs[3] !== 'x') parts.push(this.number[attrs[3]]);
+        break;
+      }
+      case 'T': {
+        // Particle: type
+        parts.push("Particle");
+        if (attrs[0] &amp;&amp; attrs[0] !== 'x') parts.push(this.particleType[attrs[0]]);
+        break;
+      }
+      case 'V': {
+        // Verb: stem + conjugation + person + gender + number [+ state for participles]
+        var stemLookup = (lang === 'A') ? this.aramaicVerbStem : this.hebrewVerbStem;
+        parts.push("Verb");
+        if (attrs[0]) parts.push(stemLookup[attrs[0]] || attrs[0]);
+        if (attrs[1] &amp;&amp; attrs[1] !== 'x') parts.push(this.verbConjugation[attrs[1]]);
+
+        if (attrs[1] &amp;&amp; this._participleConjugations.has(attrs[1])) {
+          // Participle: gender + number + state (no person)
+          if (attrs[2] &amp;&amp; attrs[2] !== 'x') parts.push(this.gender[attrs[2]]);
+          if (attrs[3] &amp;&amp; attrs[3] !== 'x') parts.push(this.number[attrs[3]]);
+          if (attrs[4] &amp;&amp; attrs[4] !== 'x') parts.push(this.state[attrs[4]]);
+        } else if (attrs[1] &amp;&amp; this._infinitiveConjugations.has(attrs[1])) {
+          // Infinitive: no person/gender/number, but may have state
+          if (attrs[2] &amp;&amp; attrs[2] !== 'x') parts.push(this.state[attrs[2]]);
+        } else {
+          // Finite verb: person + gender + number
+          if (attrs[2] &amp;&amp; attrs[2] !== 'x') parts.push(this.person[attrs[2]]);
+          if (attrs[3] &amp;&amp; attrs[3] !== 'x') parts.push(this.gender[attrs[3]]);
+          if (attrs[4] &amp;&amp; attrs[4] !== 'x') parts.push(this.number[attrs[4]]);
+        }
+        break;
+      }
+      default: {
+        parts.push(segment);
+        break;
+      }
+    }
+
+    return parts.filter(p => p != null);
+  }
+
+  parse(code) {
+    const result = {
+      original: code,
+      partOfSpeech: null,
+      segments: [],
+      readable: ""
+    };
+
+    if (!code) return result;
+
+    // First character is language (H or A)
+    var lang = code[0];
+    var rest = code.slice(1);
+    result.language = this.language[lang] || null;
+
+    // Split by slash into segments
+    var rawSegments = rest.split("/");
+
+    for (var i = 0; i &lt; rawSegments.length; i++) {
+      var segParts = this._parseSegment(rawSegments[i], lang);
+      result.segments.push(segParts);
+    }
+
+    // The main word segment is the last non-suffix or the primary content segment
+    // For POS, use the first segment that is a content word (N, V, A, P)
+    for (var j = 0; j &lt; result.segments.length; j++) {
+      var firstPart = result.segments[j][0];
+      if (firstPart === "Noun" || firstPart === "Verb" || firstPart === "Adjective" || firstPart === "Pronoun") {
+        result.partOfSpeech = firstPart;
+        break;
+      }
+    }
+
+    if (!result.partOfSpeech &amp;&amp; result.segments.length > 0) {
+      result.partOfSpeech = result.segments[0][0];
+    }
+
+    result.readable = this.toReadable(result);
+    return result;
+  }
+
+  toReadable(parsed) {
+    if (!parsed.segments || parsed.segments.length === 0) {
+      return parsed.partOfSpeech || "";
+    }
+
+    var segmentStrings = parsed.segments.map(function(seg) {
+      return seg.join(" · ");
+    });
+
+    var result = segmentStrings.join("; ");
+
+    if (parsed.language) {
+      result = parsed.language + ": " + result;
+    }
+
+    return result;
+  }
+}
+
+module.exports = OpenScripturesHebrewMorphologyParser;
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+            </div>
+            
+        </div>
+        <div id="side-nav" class="side-nav">
+        </div>
+    </div>
+<script src="scripts/app.min.js"></script>
+<script>PR.prettyPrint();</script>
+<script src="scripts/linenumber.js"> </script>
+
+
+</body>
+</html>
